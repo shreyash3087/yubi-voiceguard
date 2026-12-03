@@ -1,0 +1,10 @@
+version: "1.0"
+lexicon_path: "configs/lexicon.yaml"
+policies_path: "configs/policies/default.yaml"
+trusted_sources:
+  - identity_service
+  - auth_gateway
+  - crm_dnc
+  - telephony_platform
+  - policy_tool
+default_workers: 1

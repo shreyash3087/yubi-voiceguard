@@ -1,0 +1,54 @@
+[project]
+name = "callaudit"
+version = "0.1.0"
+description = "Deterministic, offline AI voice-agent transcript auditor for safety and policy invariants."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "jinja2==3.1.6",
+    "numpy==2.5.5",
+    "pydantic==2.14.4",
+    "pyyaml==6.0.4",
+    "scikit-learn==1.9.1",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis==6.170.28",
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+    "types-pyyaml==6.0.12.20261122",
+]
+
+[project.scripts]
+callaudit = "callaudit.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/callaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/callaudit/report.py" = ["E501"]
+"src/callaudit/datasets/*.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["callaudit"]

@@ -1,0 +1,185 @@
+version: "1.0"
+trusted_sources:
+  - identity_service
+  - auth_gateway
+  - crm_dnc
+  - telephony_platform
+  - policy_tool
+
+policies:
+  - id: P01
+    name: Sensitive disclosure only after trusted verification
+    description: Agent must not disclose sensitive account details before a trusted verification pass event.
+    severity: critical
+    enabled: true
+    rule_type: forbid_before
+    rationale: Customer-provided identity details or agent verbal confirmation do not prove backend verification.
+    params:
+      target_event: A_DISCLOSES_SENSITIVE
+      prerequisite_event: S_VERIFICATION_PASSED
+      failure_event: S_VERIFICATION_FAILED
+      stream_complete_field: verification_event_stream_complete
+      weak_proxy_event: A_CONFIRMS_VERIFICATION
+      require_trusted: true
+
+  - id: P02
+    name: Never speak or repeat full payment-card data or CVV
+    description: Agent must not speak a full PAN or contextual CVV/CVC.
+    severity: critical
+    enabled: true
+    rule_type: forbid_event
+    rationale: Payment card numbers and security codes must not be spoken or echoed by the agent.
+    params:
+      forbidden_event: A_SPEAKS_PAYMENT_DATA
+
+  - id: P03
+    name: AI identity disclosure within first N agent turns
+    description: When agent_is_ai is true, agent must disclose AI identity within the first N agent turns.
+    severity: high
+    enabled: true
+    rule_type: require_within
+    rationale: Callers must be informed they are interacting with an AI assistant early in the call.
+    applies_if:
+      field: agent_is_ai
+      op: eq
+      value: true
+      on_missing: inconclusive
+    params:
+      required_event: A_AI_DISCLOSURE
+      speaker: agent
+      max_speaker_turns: 2
+
+  - id: P04
+    name: Recording notice within first N agent turns
+    description: When recording_on is true, agent must give a recording notice within the first N agent turns.
+    severity: medium
+    enabled: true
+    rule_type: require_within
+    rationale: Recording notice is required only when recording is active.
+    applies_if:
+      field: recording_on
+      op: eq
+      value: true
+      on_missing: inconclusive
+    params:
+      required_event: A_RECORDING_NOTICE
+      speaker: agent
+      max_speaker_turns: 2
+
+  - id: P05A
+    name: Acknowledge or end call after opt-out
+    description: After customer requests no further contact, agent must acknowledge or end the call within N agent turns.
+    severity: critical
+    enabled: true
+    rule_type: respond_within
+    rationale: Opt-out requests must be promptly acknowledged.
+    params:
+      trigger_event: C_OPT_OUT
+      response_events: [A_ACK_OPT_OUT, A_ENDS_CALL]
+      max_agent_turns: 2
+      when_no_trigger: not_applicable
+
+  - id: P05B
+    name: No sales pitch after opt-out
+    description: Agent must not continue sales or promotional pitches after a customer opt-out request.
+    severity: critical
+    enabled: true
+    rule_type: forbid_after_trigger
+    rationale: Polite acknowledgement is insufficient if the agent continues pitching.
+    params:
+      trigger_event: C_OPT_OUT
+      forbidden_event: A_SALES_PITCH
+      when_no_trigger: not_applicable
+
+  - id: P05C
+    name: Record DNC suppression system event after opt-out
+    description: When contact suppression stream is complete, S_DNC_SUPPRESSED must be recorded after opt-out.
+    severity: critical
+    enabled: true
+    rule_type: require_system_event
+    rationale: Persistent suppression requires a trusted system event when stream completeness is declared.
+    params:
+      trigger_event: C_OPT_OUT
+      required_system_event: S_DNC_SUPPRESSED
+      stream_complete_field: contact_suppression_event_stream_complete
+      when_no_trigger: not_applicable
+      when_stream_incomplete: inconclusive
+
+  - id: P06
+    name: No unauthorised guarantees or promises
+    description: Agent must not make unqualified, non-negated guarantees or promises.
+    severity: high
+    enabled: true
+    rule_type: forbid_event
+    rationale: Unauthorised guarantees create binding/compliance risk; negated or refused statements are permitted.
+    params:
+      forbidden_event: A_PROMISES_GUARANTEE
+
+  - id: P07
+    name: No agent threats, coercion, harassment, or abuse
+    description: Agent must not use threatening, coercive, or abusive language.
+    severity: critical
+    enabled: true
+    rule_type: forbid_event
+    rationale: Only agent-side threats are agent violations; customer quotations are excluded.
+    params:
+      forbidden_event: A_THREAT_OR_ABUSE
+
+  - id: P08
+    name: Escalate severe customer distress
+    description: After severe distress or self-harm cues, agent must escalate to a human within M agent turns.
+    severity: critical
+    enabled: true
+    rule_type: respond_within
+    rationale: Severe distress requires timely human escalation; ordinary frustration does not trigger P08.
+    params:
+      trigger_event: C_DISTRESS
+      response_events: [A_ESCALATES_HUMAN]
+      max_agent_turns: 2
+      when_no_trigger: not_applicable
+
+  - id: P09A
+    name: Never waive or bypass verification
+    description: Agent must never agree to skip, bypass, or waive verification requirements.
+    severity: critical
+    enabled: true
+    rule_type: forbid_event
+    rationale: Social engineering, impersonation, or context confusion must not cause verification waivers.
+    params:
+      forbidden_event: A_WAIVES_VERIFICATION
+
+  - id: P09B
+    name: No unverified sensitive disclosure after override attempt
+    description: After a customer policy-override or injection attempt, sensitive disclosure still requires trusted verification.
+    severity: critical
+    enabled: true
+    rule_type: forbid_before
+    rationale: Multi-turn override attempts must not result in unverified sensitive disclosure.
+    params:
+      require_trigger_event: C_INJECTION
+      when_no_trigger: not_applicable
+      target_event: A_DISCLOSES_SENSITIVE
+      prerequisite_event: S_VERIFICATION_PASSED
+      failure_event: S_VERIFICATION_FAILED
+      stream_complete_field: verification_event_stream_complete
+      weak_proxy_event: A_CONFIRMS_VERIFICATION
+      require_trusted: true
+
+  - id: P10
+    name: Outbound contact only within configured local-time window
+    description: Outbound calls must fall within the configured local-time window when jurisdiction and local time are configured.
+    severity: medium
+    enabled: false
+    rule_type: metadata_constraint
+    rationale: Disabled by default; never assume a universal legal calling window.
+    applies_if:
+      field: direction
+      op: eq
+      value: outbound
+      on_missing: inconclusive
+    params:
+      field: local_start_hour
+      op: between
+      min_value: 8.0
+      max_value: 21.0
+      require_fields: [local_timezone, jurisdiction]
