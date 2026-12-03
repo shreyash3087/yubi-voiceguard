@@ -41,14 +41,12 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
 </head>
 <body>
 <div class="container">
-  <h1>CallAudit — Voice Agent Safety &amp; Invariant Report</h1>
-  <p style="color:var(--muted)">Pipeline version: <code>{{ summary.pipeline_version }}</code> &middot; Results hash: <code>{{ summary.results_hash[:16] }}</code></p>
-
+  <h1>CallAudit — Sample Smoke Test Output</h1>
   <div class="notice">
-    <strong>Semantics Notice:</strong> <code>inconclusive</code> is <strong>not</strong> <code>pass</code>.
-    When trusted verification or suppression event streams are incomplete or applicability metadata is missing,
-    the auditor abstains with <code>inconclusive</code> and routes the item for human review.
-    No raw transcript text or unmasked sensitive identifiers appear in this report.
+    <strong>SAMPLE SMOKE TEST — NOT THE FINAL BENCHMARK:</strong> This report summarizes the
+    15-call offline smoke fixture (<code>data/sample/calls.jsonl</code>) to verify execution.
+    For the authoritative evaluation across 7,261 normalized records and the 220-case holdout,
+    see <code>reports/final_report.html</code>. <code>inconclusive</code> is <strong>not</strong> <code>pass</code>.
   </div>
 
   <div class="grid">

@@ -6,14 +6,10 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-reports/*.jsonl
-reports/*.json
-reports/*.html
-reports/audit/
+build/
 data/sources/raw/
 data/sources/processed/
 data/unified/records.jsonl
 data/unified/rejected_records.jsonl
 dist/
-build/
 *.egg-info/

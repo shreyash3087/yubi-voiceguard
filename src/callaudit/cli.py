@@ -23,7 +23,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_audit = sub.add_parser("audit", help="Audit a JSONL call transcript file")
     p_audit.add_argument("--input", type=Path, required=True)
-    p_audit.add_argument("--out", type=Path, default=Path("reports"))
+    p_audit.add_argument("--out", type=Path, default=Path("build/sample_run"))
     p_audit.add_argument("--workers", type=int, default=1)
     p_audit.add_argument("--chunk-size", type=int, default=250)
     p_audit.add_argument("--lexicon", type=Path, default=Path("configs/lexicon.yaml"))
@@ -47,7 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     p_smoke = sub.add_parser("smoke", help="Run full offline sample pipeline (make run)")
     p_smoke.add_argument("--input", type=Path, default=Path("data/sample/calls.jsonl"))
     p_smoke.add_argument("--gold", type=Path, default=Path("data/sample/gold.jsonl"))
-    p_smoke.add_argument("--out", type=Path, default=Path("reports"))
+    p_smoke.add_argument("--out", type=Path, default=Path("build/sample_run"))
 
     sub.add_parser("data-import", help="Import open text-only public dataset sources")
     sub.add_parser("data-generate", help="Generate deterministic synthetic gap-fill scenarios")
@@ -104,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
         pipeline = AuditPipeline.from_configs()
         summary = run_batch(args.input, args.out, pipeline, workers=1)
         eval_rep = evaluate_results(args.out / "results.jsonl", args.gold)
-        generate_html_report(args.out, args.out / "report.html", eval_report=eval_rep)
+        generate_html_report(args.out, args.out / "report.html", eval_report=None)
         print(
             f"CallAudit smoke run complete: {summary['total_calls']} calls, "
             f"{summary['calls_with_violations']} with violations, "

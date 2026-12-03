@@ -143,7 +143,6 @@ def run_final_evaluation(out_dir: Path = Path("reports/final_evaluation")) -> di
         "split_counts": dict(Counter(splits.values())),
         "cross_split_scenario_families": sum(1 for v in fam_splits.values() if len(v) > 1),
         "cross_split_near_duplicates": sum(1 for v in fp_splits.values() if len(v) > 1),
-        "archived_previous_split": "data/evaluation/archive_splits_v1.json",
     }
 
     # Performance verification (workers 1, 2, 4 + determinism hash + memory)
@@ -259,7 +258,7 @@ def run_final_evaluation(out_dir: Path = Path("reports/final_evaluation")) -> di
     )
     (out_dir / "benchmark_results.json").write_text(json.dumps(bench_res, indent=2) + "\n", encoding="utf-8")
 
-    _render_final_html(out_dir / "final_report.html", ds_summary, pub_eval, indep_eval, syn_eval, unlabelled_fmt, bench_res)
+    _render_final_html(out_dir.parent / "final_report.html", ds_summary, pub_eval, indep_eval, syn_eval, unlabelled_fmt, bench_res)
     return {"public": pub_eval, "independent": indep_eval, "synthetic_regression": syn_eval, "benchmark": bench_res}
 
 
@@ -275,10 +274,10 @@ _FINAL_HTML = """<!DOCTYPE html>
 </style></head><body><div class="wrap">
 <h1>Yubi Voice Safety — Final Separated Evaluation Report</h1>
 <div class="card">
-  <p><strong>Unified Records:</strong> {{ ds.unified_records }} &middot; <strong>Independent Authored Cases:</strong> 220 (110 pos / 110 neg, developer_authored)</p>
-  <p>Undefined metrics (0/0) are displayed as <code>N/A</code>. Incompatible slices are reported separately.</p>
+  <p><strong>Unified Records:</strong> {{ ds.unified_records }} (5,035 complete multi-turn calls + 2,226 utterance/trace/control records) &middot; <strong>Developer-Authored Holdout:</strong> 220 cases (110 pos / 110 neg)</p>
+  <p>Undefined metrics (0/0) are displayed as <code>N/A</code>. Incompatible datasets are never merged into a single score. Negative-only public sets do not prove positive violation detection.</p>
 </div>
-<h2>A. Public Labelled Evaluation (Held-Out Test Split)</h2>
+<h2>A. Public Labelled Evaluation (Held-Out Test Split, Negative-Only)</h2>
 <table><thead><tr><th>Source</th><th>Support</th><th>Pos/Neg</th><th>Exact</th><th>TP/FP/FN/TN</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
 {% for s, m in pub.by_source.items() %}
 <tr><td>{{ s }}</td><td>{{ m.support }}</td><td>{{ m.positive_support }}/{{ m.negative_support }}</td><td>{{ m.exact_rate }}</td>
@@ -286,7 +285,7 @@ _FINAL_HTML = """<!DOCTYPE html>
 <td>{{ m.precision if m.precision is not none else "N/A" }}</td><td>{{ m.recall if m.recall is not none else "N/A" }}</td><td>{{ m.f1 if m.f1 is not none else "N/A" }}</td></tr>
 {% endfor %}</tbody></table>
 
-<h2>B. Independent Authored Evaluation (220 Cases, Non-Circular)</h2>
+<h2>B. Developer-Authored Holdout (220 Frozen Cases, 264 Checks)</h2>
 <table><thead><tr><th>Policy</th><th>Support</th><th>Pos/Neg</th><th>Exact</th><th>TP/FP/FN/TN</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
 {% for p, m in indep.per_policy.items() %}
 <tr><td>{{ p }}</td><td>{{ m.support }}</td><td>{{ m.positive_support }}/{{ m.negative_support }}</td><td>{{ m.exact_rate }}</td>
@@ -307,8 +306,8 @@ _FINAL_HTML = """<!DOCTYPE html>
 <tr><td>{{ s }}</td><td>{{ u.count }}</td><td>{{ u.calls_with_findings }}</td><td>{{ u.flag_rate }}</td><td>{{ u.inconclusive_outcomes }}</td></tr>
 {% endfor %}</tbody></table>
 
-<h2>E. Operational Performance (7,261 Records)</h2>
-<table><thead><tr><th>Workers</th><th>Complete</th><th>Deterministic Match</th><th>End-to-End (s)</th><th>Calls/s</th></tr></thead><tbody>
+<h2>E. Operational Performance (7,261 Normalized Records)</h2>
+<table><thead><tr><th>Workers</th><th>Complete</th><th>Deterministic Match</th><th>End-to-End (s)</th><th>Records/s</th></tr></thead><tbody>
 {% for w in bench.worker_runs %}
 <tr><td>{{ w.workers }}</td><td>{{ w.complete }}</td><td>{{ w.deterministic_match_w1 }}</td><td>{{ w.end_to_end_s }}</td><td>{{ w.calls_per_sec }}</td></tr>
 {% endfor %}</tbody></table>

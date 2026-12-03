@@ -11,9 +11,9 @@ COPY configs/ ./configs/
 COPY data/sample/ ./data/sample/
 
 RUN uv sync --frozen --no-dev --no-editable \
-    && mkdir -p /app/reports \
+    && mkdir -p /app/build/sample_run \
     && chown -R callaudit:callaudit /app
 
 USER callaudit
 
-CMD ["/app/.venv/bin/python", "-m", "callaudit", "smoke", "--input", "data/sample/calls.jsonl", "--gold", "data/sample/gold.jsonl", "--out", "reports"]
+CMD ["/app/.venv/bin/python", "-m", "callaudit", "smoke", "--input", "data/sample/calls.jsonl", "--gold", "data/sample/gold.jsonl", "--out", "build/sample_run"]
