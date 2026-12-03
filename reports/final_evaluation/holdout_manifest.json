@@ -1,0 +1,19 @@
+{
+  "evaluation_name": "developer_authored_holdout",
+  "formerly_referred_to_as": "independent_synthetic_test",
+  "independence_status": "developer_authored_not_independently_human_reviewed",
+  "rationale": "Cases were authored by the developer/AI session after initial detector creation and share some domain/policy conventions with the auditor; therefore classified as developer_authored_holdout rather than an external or independently validated benchmark.",
+  "frozen": true,
+  "files": {
+    "data/evaluation/independent_cases.jsonl": {
+      "sha256": "894329c0924735e466651b0c60cce0bfc6e992df6f4cecf3c8d5201f84a8a07b",
+      "bytes": 362640,
+      "records": 220
+    },
+    "data/evaluation/independent_gold.jsonl": {
+      "sha256": "19fa2222a503135f77720d2f3f5ea0dbf0e5a809ede922fcf79bfb94c364d9db",
+      "bytes": 30768,
+      "records": 220
+    }
+  }
+}

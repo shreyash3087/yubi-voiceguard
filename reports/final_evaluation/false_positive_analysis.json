@@ -1,0 +1,97 @@
+{
+  "callopeningdetx_test_fp_categories": {
+    "unmatched_or_customer_turn": 132,
+    "late_after_first_2_agent_turns": 54
+  },
+  "redacted_examples": [
+    {
+      "call_id": "callopeningdetx::dstc11-finance_1472",
+      "category": "unmatched_or_customer_turn",
+      "turn": 0,
+      "redacted_text": "Good afternoon. Thank you for calling Intellibank. My name is Louisa and I will be assisting you on today's recorded phone call for your cus"
+    },
+    {
+      "call_id": "callopeningdetx::dstc11-banking_0002~v0",
+      "category": "unmatched_or_customer_turn",
+      "turn": 0,
+      "redacted_text": "Our conversation today is being recorded. Please hold while we connect you."
+    },
+    {
+      "call_id": "callopeningdetx::dstc11-banking_0021~v0",
+      "category": "unmatched_or_customer_turn",
+      "turn": 0,
+      "redacted_text": "This call is always recorded for regulatory reasons. You've reached Fenhaven. This is Kavya Singh, employee number 987968. What can I help y"
+    },
+    {
+      "call_id": "callopeningdetx::dstc11-banking_0024~v0",
+      "category": "unmatched_or_customer_turn",
+      "turn": -1,
+      "redacted_text": ""
+    },
+    {
+      "call_id": "callopeningdetx::dstc11-banking_0024~v1",
+      "category": "unmatched_or_customer_turn",
+      "turn": -1,
+      "redacted_text": ""
+    },
+    {
+      "call_id": "callopeningdetx::dstc11-banking_0053~v1",
+      "category": "unmatched_or_customer_turn",
+      "turn": -1,
+      "redacted_text": ""
+    },
+    {
+      "call_id": "callopeningdetx::dstc11-banking_0072~v0",
+      "category": "unmatched_or_customer_turn",
+      "turn": 0,
+      "redacted_text": "Hello. Hello from Dorquay Savings Bank, what can I do for you Our conversation today is being recorded for your security and customer satisf"
+    },
+    {
+      "call_id": "callopeningdetx::dstc11-banking_0076~v0",
+      "category": "late_after_first_2_agent_turns",
+      "turn": 5,
+      "redacted_text": "Before we start, this call is documented by recording. I certainly can. So it looks like you may need to dispute a transaction?"
+    },
+    {
+      "call_id": "callopeningdetx::dstc11-banking_0107~v1",
+      "category": "late_after_first_2_agent_turns",
+      "turn": 4,
+      "redacted_text": "Just so you're aware, this call may be recorded for training and quality purposes. Sure I can help you with that can I please get an address"
+    },
+    {
+      "call_id": "callopeningdetx::dstc11-banking_0112~v1",
+      "category": "late_after_first_2_agent_turns",
+      "turn": 7,
+      "redacted_text": "Just so you're aware, this call is under recording for security purposes. I'm sorry for the discrepancy, sir."
+    }
+  ],
+  "unlabelled_robustness": {
+    "AppTek-CallCenter-Dialogues": {
+      "count": 2619,
+      "calls_with_findings": 9,
+      "flag_rate": 0.0034,
+      "inconclusive_outcomes": 5242,
+      "top_flagged_policies": {
+        "P06": 5,
+        "P02": 4
+      }
+    },
+    "CX-Comply": {
+      "count": 403,
+      "calls_with_findings": 0,
+      "flag_rate": 0.0,
+      "inconclusive_outcomes": 806,
+      "top_flagged_policies": {}
+    },
+    "CallOpeningDetX": {
+      "count": 2322,
+      "calls_with_findings": 3,
+      "flag_rate": 0.0013,
+      "inconclusive_outcomes": 4653,
+      "top_flagged_policies": {
+        "P06": 2,
+        "P02": 1
+      }
+    }
+  }
+}

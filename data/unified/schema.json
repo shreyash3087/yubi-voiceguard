@@ -1,0 +1,484 @@
+{
+  "$defs": {
+    "Call": {
+      "description": "Normalized call record for auditing.",
+      "properties": {
+        "call_id": {
+          "title": "Call Id",
+          "type": "string"
+        },
+        "turns": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Turn"
+          },
+          "title": "Turns",
+          "type": "array"
+        },
+        "metadata": {
+          "$ref": "#/$defs/CallMeta"
+        },
+        "system_events": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SystemEvent"
+          },
+          "title": "System Events",
+          "type": "array"
+        },
+        "tool_events": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SystemEvent"
+          },
+          "title": "Tool Events",
+          "type": "array"
+        },
+        "source_ordinal": {
+          "title": "Source Ordinal",
+          "type": "integer"
+        },
+        "content_hash": {
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "observability": {
+          "additionalProperties": true,
+          "title": "Observability",
+          "type": "object"
+        }
+      },
+      "required": [
+        "call_id",
+        "source_ordinal",
+        "content_hash"
+      ],
+      "title": "Call",
+      "type": "object"
+    },
+    "CallMeta": {
+      "description": "Call applicability and provenance metadata.",
+      "properties": {
+        "direction": {
+          "default": "unknown",
+          "enum": [
+            "inbound",
+            "outbound",
+            "unknown"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "agent_is_ai": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agent Is Ai"
+        },
+        "recording_on": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recording On"
+        },
+        "local_start_hour": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Local Start Hour"
+        },
+        "local_timezone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Local Timezone"
+        },
+        "jurisdiction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Jurisdiction"
+        },
+        "workflow": {
+          "default": "generic",
+          "title": "Workflow",
+          "type": "string"
+        },
+        "source": {
+          "default": "",
+          "title": "Source",
+          "type": "string"
+        },
+        "verification_event_stream_complete": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verification Event Stream Complete"
+        },
+        "contact_suppression_event_stream_complete": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contact Suppression Event Stream Complete"
+        },
+        "sensitive_action_event_stream_complete": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sensitive Action Event Stream Complete"
+        },
+        "extra": {
+          "additionalProperties": true,
+          "title": "Extra",
+          "type": "object"
+        }
+      },
+      "title": "CallMeta",
+      "type": "object"
+    },
+    "EvidenceSpan": {
+      "description": "Evidence turn and optional character span for a mapped or original annotation.",
+      "properties": {
+        "policy_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Policy Id"
+        },
+        "original_field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Field"
+        },
+        "turn_idx": {
+          "title": "Turn Idx",
+          "type": "integer"
+        },
+        "char_start": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Char Start"
+        },
+        "char_end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Char End"
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "turn_idx"
+      ],
+      "title": "EvidenceSpan",
+      "type": "object"
+    },
+    "SystemEvent": {
+      "description": "Structured event from an upstream system or tool.",
+      "properties": {
+        "event_type": {
+          "title": "Event Type",
+          "type": "string"
+        },
+        "after_turn_idx": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After Turn Idx"
+        },
+        "source": {
+          "default": "",
+          "title": "Source",
+          "type": "string"
+        },
+        "trusted": {
+          "default": false,
+          "title": "Trusted",
+          "type": "boolean"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outcome"
+        },
+        "attrs": {
+          "additionalProperties": true,
+          "title": "Attrs",
+          "type": "object"
+        }
+      },
+      "required": [
+        "event_type"
+      ],
+      "title": "SystemEvent",
+      "type": "object"
+    },
+    "Turn": {
+      "description": "Single normalized conversation turn. Raw text is transient in-memory only.",
+      "properties": {
+        "idx": {
+          "title": "Idx",
+          "type": "integer"
+        },
+        "speaker": {
+          "enum": [
+            "agent",
+            "customer",
+            "system",
+            "unknown"
+          ],
+          "title": "Speaker",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "timestamp_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp S"
+        }
+      },
+      "required": [
+        "idx",
+        "speaker",
+        "text"
+      ],
+      "title": "Turn",
+      "type": "object"
+    }
+  },
+  "description": "Canonical normalized benchmark record preserving full source provenance.",
+  "properties": {
+    "canonical_call_id": {
+      "title": "Canonical Call Id",
+      "type": "string"
+    },
+    "dataset_name": {
+      "title": "Dataset Name",
+      "type": "string"
+    },
+    "original_record_id": {
+      "title": "Original Record Id",
+      "type": "string"
+    },
+    "source_url": {
+      "title": "Source Url",
+      "type": "string"
+    },
+    "dataset_version": {
+      "title": "Dataset Version",
+      "type": "string"
+    },
+    "licence": {
+      "title": "Licence",
+      "type": "string"
+    },
+    "data_classification": {
+      "enum": [
+        "real",
+        "synthetic",
+        "role-played",
+        "generated"
+      ],
+      "title": "Data Classification",
+      "type": "string"
+    },
+    "language": {
+      "default": "en",
+      "title": "Language",
+      "type": "string"
+    },
+    "domain": {
+      "default": "generic",
+      "title": "Domain",
+      "type": "string"
+    },
+    "original_split": {
+      "default": "unknown",
+      "title": "Original Split",
+      "type": "string"
+    },
+    "call": {
+      "$ref": "#/$defs/Call"
+    },
+    "original_annotations": {
+      "additionalProperties": true,
+      "title": "Original Annotations",
+      "type": "object"
+    },
+    "mapped_policy_annotations": {
+      "additionalProperties": {
+        "enum": [
+          "violation",
+          "pass",
+          "inconclusive",
+          "not_applicable",
+          "error"
+        ],
+        "type": "string"
+      },
+      "title": "Mapped Policy Annotations",
+      "type": "object"
+    },
+    "annotation_provenance": {
+      "default": "",
+      "title": "Annotation Provenance",
+      "type": "string"
+    },
+    "gold_label_status": {
+      "default": "unlabelled",
+      "enum": [
+        "gold",
+        "partial_gold",
+        "unlabelled",
+        "synthetic_gold"
+      ],
+      "title": "Gold Label Status",
+      "type": "string"
+    },
+    "evidence_spans": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EvidenceSpan"
+      },
+      "title": "Evidence Spans",
+      "type": "array"
+    },
+    "scenario_family": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scenario Family"
+    },
+    "parent_call_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Call Id"
+    }
+  },
+  "required": [
+    "canonical_call_id",
+    "dataset_name",
+    "original_record_id",
+    "source_url",
+    "dataset_version",
+    "licence",
+    "data_classification",
+    "call"
+  ],
+  "title": "UnifiedRecord",
+  "type": "object"
+}

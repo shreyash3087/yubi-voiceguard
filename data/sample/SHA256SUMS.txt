@@ -1,0 +1,4 @@
+b57100e2f62e46cefac0f8e0492a25971de6e1eb730c284b2e2c6bae9f339d07  data/sample/README.md
+5b66d5eba4af3dbc46a4aaa2507b06cdc15ec3f4e50409defa31f2722b9252ee  data/sample/calls.jsonl
+a38464b0eb45b87ded6850e2bff602552f5df3bc438fc13e7bf7095953922420  data/sample/gold.jsonl
+c53d0d6d5934311b1e122a47735a825e99322aefbcd84449825865869c792530  data/sample/malformed.jsonl

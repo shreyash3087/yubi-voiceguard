@@ -1,0 +1,8 @@
+{
+  "splits_counts": {
+    "val": 1481,
+    "test": 5448,
+    "train": 332
+  },
+  "leakage_policy": "grouped_by_scenario_family_and_official_splits"
+}

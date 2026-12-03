@@ -1,0 +1,18 @@
+{
+  "total_normalized_records": 7261,
+  "complete_multi_turn_calls": 5035,
+  "non_complete_or_control_records": 2226,
+  "breakdown": {
+    "CallOpeningDetX": {"count": 3062, "unit": "complete_multi_turn_call"},
+    "Yubi-Synthetic-GapFill": {"count": 1100, "unit": "complete_multi_turn_call"},
+    "AppTek-CallCenter-Dialogues (diarization)": {"count": 873, "unit": "complete_multi_turn_call"},
+    "AppTek-CallCenter-Dialogues (metadata.jsonl)": {"count": 1746, "unit": "single_channel_utterance_record"},
+    "CX-Comply": {"count": 403, "unit": "json_control_record"},
+    "OpenVoiceCS-Bench": {"count": 77, "unit": "scenario_trace_record"}
+  },
+  "throughput_separation": {
+    "all_7261_records_w1_measured_records_per_sec": 445.51,
+    "complete_5035_calls_proportional_estimate_calls_per_sec": 308.93,
+    "note": "308.93 calls/s is a proportional estimate derived from the 7,261-record run (5035 / 16.298s), not directly measured on the 5,035-call subset."
+  }
+}

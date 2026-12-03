@@ -1,0 +1,10 @@
+{
+  "split_counts": {
+    "test": 5448,
+    "val": 1481,
+    "train": 332
+  },
+  "cross_split_scenario_families": 0,
+  "cross_split_near_duplicates": 0,
+  "archived_previous_split": "data/evaluation/archive_splits_v1.json"
+}

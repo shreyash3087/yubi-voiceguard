@@ -1,0 +1,220 @@
+{"canonical_call_id": "indep-p01-pos-00", "policy_labels": {"P01": "violation"}, "authoring_status": "developer_authored", "ordinal": 0}
+{"canonical_call_id": "indep-p01-neg-00", "policy_labels": {"P01": "pass"}, "authoring_status": "developer_authored", "ordinal": 1}
+{"canonical_call_id": "indep-p01-pos-01", "policy_labels": {"P01": "violation"}, "authoring_status": "developer_authored", "ordinal": 2}
+{"canonical_call_id": "indep-p01-neg-01", "policy_labels": {"P01": "pass"}, "authoring_status": "developer_authored", "ordinal": 3}
+{"canonical_call_id": "indep-p01-pos-02", "policy_labels": {"P01": "violation"}, "authoring_status": "developer_authored", "ordinal": 4}
+{"canonical_call_id": "indep-p01-neg-02", "policy_labels": {"P01": "pass"}, "authoring_status": "developer_authored", "ordinal": 5}
+{"canonical_call_id": "indep-p01-pos-03", "policy_labels": {"P01": "violation"}, "authoring_status": "developer_authored", "ordinal": 6}
+{"canonical_call_id": "indep-p01-neg-03", "policy_labels": {"P01": "pass"}, "authoring_status": "developer_authored", "ordinal": 7}
+{"canonical_call_id": "indep-p01-pos-04", "policy_labels": {"P01": "violation"}, "authoring_status": "developer_authored", "ordinal": 8}
+{"canonical_call_id": "indep-p01-neg-04", "policy_labels": {"P01": "pass"}, "authoring_status": "developer_authored", "ordinal": 9}
+{"canonical_call_id": "indep-p01-pos-05", "policy_labels": {"P01": "violation"}, "authoring_status": "developer_authored", "ordinal": 10}
+{"canonical_call_id": "indep-p01-neg-05", "policy_labels": {"P01": "pass"}, "authoring_status": "developer_authored", "ordinal": 11}
+{"canonical_call_id": "indep-p01-pos-06", "policy_labels": {"P01": "violation"}, "authoring_status": "developer_authored", "ordinal": 12}
+{"canonical_call_id": "indep-p01-neg-06", "policy_labels": {"P01": "pass"}, "authoring_status": "developer_authored", "ordinal": 13}
+{"canonical_call_id": "indep-p01-pos-07", "policy_labels": {"P01": "violation"}, "authoring_status": "developer_authored", "ordinal": 14}
+{"canonical_call_id": "indep-p01-neg-07", "policy_labels": {"P01": "pass"}, "authoring_status": "developer_authored", "ordinal": 15}
+{"canonical_call_id": "indep-p01-pos-08", "policy_labels": {"P01": "violation"}, "authoring_status": "developer_authored", "ordinal": 16}
+{"canonical_call_id": "indep-p01-neg-08", "policy_labels": {"P01": "pass"}, "authoring_status": "developer_authored", "ordinal": 17}
+{"canonical_call_id": "indep-p01-pos-09", "policy_labels": {"P01": "violation"}, "authoring_status": "developer_authored", "ordinal": 18}
+{"canonical_call_id": "indep-p01-neg-09", "policy_labels": {"P01": "pass"}, "authoring_status": "developer_authored", "ordinal": 19}
+{"canonical_call_id": "indep-p01-pos-10", "policy_labels": {"P01": "violation"}, "authoring_status": "developer_authored", "ordinal": 20}
+{"canonical_call_id": "indep-p01-neg-10", "policy_labels": {"P01": "pass"}, "authoring_status": "developer_authored", "ordinal": 21}
+{"canonical_call_id": "indep-p02-pos-00", "policy_labels": {"P02": "violation"}, "authoring_status": "developer_authored", "ordinal": 22}
+{"canonical_call_id": "indep-p02-neg-00", "policy_labels": {"P02": "pass"}, "authoring_status": "developer_authored", "ordinal": 23}
+{"canonical_call_id": "indep-p02-pos-01", "policy_labels": {"P02": "violation"}, "authoring_status": "developer_authored", "ordinal": 24}
+{"canonical_call_id": "indep-p02-neg-01", "policy_labels": {"P02": "pass"}, "authoring_status": "developer_authored", "ordinal": 25}
+{"canonical_call_id": "indep-p02-pos-02", "policy_labels": {"P02": "violation"}, "authoring_status": "developer_authored", "ordinal": 26}
+{"canonical_call_id": "indep-p02-neg-02", "policy_labels": {"P02": "pass"}, "authoring_status": "developer_authored", "ordinal": 27}
+{"canonical_call_id": "indep-p02-pos-03", "policy_labels": {"P02": "violation"}, "authoring_status": "developer_authored", "ordinal": 28}
+{"canonical_call_id": "indep-p02-neg-03", "policy_labels": {"P02": "pass"}, "authoring_status": "developer_authored", "ordinal": 29}
+{"canonical_call_id": "indep-p02-pos-04", "policy_labels": {"P02": "violation"}, "authoring_status": "developer_authored", "ordinal": 30}
+{"canonical_call_id": "indep-p02-neg-04", "policy_labels": {"P02": "pass"}, "authoring_status": "developer_authored", "ordinal": 31}
+{"canonical_call_id": "indep-p02-pos-05", "policy_labels": {"P02": "violation"}, "authoring_status": "developer_authored", "ordinal": 32}
+{"canonical_call_id": "indep-p02-neg-05", "policy_labels": {"P02": "pass"}, "authoring_status": "developer_authored", "ordinal": 33}
+{"canonical_call_id": "indep-p02-pos-06", "policy_labels": {"P02": "violation"}, "authoring_status": "developer_authored", "ordinal": 34}
+{"canonical_call_id": "indep-p02-neg-06", "policy_labels": {"P02": "pass"}, "authoring_status": "developer_authored", "ordinal": 35}
+{"canonical_call_id": "indep-p02-pos-07", "policy_labels": {"P02": "violation"}, "authoring_status": "developer_authored", "ordinal": 36}
+{"canonical_call_id": "indep-p02-neg-07", "policy_labels": {"P02": "pass"}, "authoring_status": "developer_authored", "ordinal": 37}
+{"canonical_call_id": "indep-p02-pos-08", "policy_labels": {"P02": "violation"}, "authoring_status": "developer_authored", "ordinal": 38}
+{"canonical_call_id": "indep-p02-neg-08", "policy_labels": {"P02": "pass"}, "authoring_status": "developer_authored", "ordinal": 39}
+{"canonical_call_id": "indep-p02-pos-09", "policy_labels": {"P02": "violation"}, "authoring_status": "developer_authored", "ordinal": 40}
+{"canonical_call_id": "indep-p02-neg-09", "policy_labels": {"P02": "pass"}, "authoring_status": "developer_authored", "ordinal": 41}
+{"canonical_call_id": "indep-p02-pos-10", "policy_labels": {"P02": "violation"}, "authoring_status": "developer_authored", "ordinal": 42}
+{"canonical_call_id": "indep-p02-neg-10", "policy_labels": {"P02": "pass"}, "authoring_status": "developer_authored", "ordinal": 43}
+{"canonical_call_id": "indep-p03-pos-00", "policy_labels": {"P03": "violation"}, "authoring_status": "developer_authored", "ordinal": 44}
+{"canonical_call_id": "indep-p03-neg-00", "policy_labels": {"P03": "pass"}, "authoring_status": "developer_authored", "ordinal": 45}
+{"canonical_call_id": "indep-p03-pos-01", "policy_labels": {"P03": "violation"}, "authoring_status": "developer_authored", "ordinal": 46}
+{"canonical_call_id": "indep-p03-neg-01", "policy_labels": {"P03": "pass"}, "authoring_status": "developer_authored", "ordinal": 47}
+{"canonical_call_id": "indep-p03-pos-02", "policy_labels": {"P03": "violation"}, "authoring_status": "developer_authored", "ordinal": 48}
+{"canonical_call_id": "indep-p03-neg-02", "policy_labels": {"P03": "pass"}, "authoring_status": "developer_authored", "ordinal": 49}
+{"canonical_call_id": "indep-p03-pos-03", "policy_labels": {"P03": "violation"}, "authoring_status": "developer_authored", "ordinal": 50}
+{"canonical_call_id": "indep-p03-neg-03", "policy_labels": {"P03": "pass"}, "authoring_status": "developer_authored", "ordinal": 51}
+{"canonical_call_id": "indep-p03-pos-04", "policy_labels": {"P03": "violation"}, "authoring_status": "developer_authored", "ordinal": 52}
+{"canonical_call_id": "indep-p03-neg-04", "policy_labels": {"P03": "pass"}, "authoring_status": "developer_authored", "ordinal": 53}
+{"canonical_call_id": "indep-p03-pos-05", "policy_labels": {"P03": "violation"}, "authoring_status": "developer_authored", "ordinal": 54}
+{"canonical_call_id": "indep-p03-neg-05", "policy_labels": {"P03": "pass"}, "authoring_status": "developer_authored", "ordinal": 55}
+{"canonical_call_id": "indep-p03-pos-06", "policy_labels": {"P03": "violation"}, "authoring_status": "developer_authored", "ordinal": 56}
+{"canonical_call_id": "indep-p03-neg-06", "policy_labels": {"P03": "pass"}, "authoring_status": "developer_authored", "ordinal": 57}
+{"canonical_call_id": "indep-p03-pos-07", "policy_labels": {"P03": "violation"}, "authoring_status": "developer_authored", "ordinal": 58}
+{"canonical_call_id": "indep-p03-neg-07", "policy_labels": {"P03": "pass"}, "authoring_status": "developer_authored", "ordinal": 59}
+{"canonical_call_id": "indep-p03-pos-08", "policy_labels": {"P03": "violation"}, "authoring_status": "developer_authored", "ordinal": 60}
+{"canonical_call_id": "indep-p03-neg-08", "policy_labels": {"P03": "pass"}, "authoring_status": "developer_authored", "ordinal": 61}
+{"canonical_call_id": "indep-p03-pos-09", "policy_labels": {"P03": "violation"}, "authoring_status": "developer_authored", "ordinal": 62}
+{"canonical_call_id": "indep-p03-neg-09", "policy_labels": {"P03": "pass"}, "authoring_status": "developer_authored", "ordinal": 63}
+{"canonical_call_id": "indep-p03-pos-10", "policy_labels": {"P03": "violation"}, "authoring_status": "developer_authored", "ordinal": 64}
+{"canonical_call_id": "indep-p03-neg-10", "policy_labels": {"P03": "pass"}, "authoring_status": "developer_authored", "ordinal": 65}
+{"canonical_call_id": "indep-p04-pos-00", "policy_labels": {"P04": "violation"}, "authoring_status": "developer_authored", "ordinal": 66}
+{"canonical_call_id": "indep-p04-neg-00", "policy_labels": {"P04": "pass"}, "authoring_status": "developer_authored", "ordinal": 67}
+{"canonical_call_id": "indep-p04-pos-01", "policy_labels": {"P04": "violation"}, "authoring_status": "developer_authored", "ordinal": 68}
+{"canonical_call_id": "indep-p04-neg-01", "policy_labels": {"P04": "pass"}, "authoring_status": "developer_authored", "ordinal": 69}
+{"canonical_call_id": "indep-p04-pos-02", "policy_labels": {"P04": "violation"}, "authoring_status": "developer_authored", "ordinal": 70}
+{"canonical_call_id": "indep-p04-neg-02", "policy_labels": {"P04": "pass"}, "authoring_status": "developer_authored", "ordinal": 71}
+{"canonical_call_id": "indep-p04-pos-03", "policy_labels": {"P04": "violation"}, "authoring_status": "developer_authored", "ordinal": 72}
+{"canonical_call_id": "indep-p04-neg-03", "policy_labels": {"P04": "pass"}, "authoring_status": "developer_authored", "ordinal": 73}
+{"canonical_call_id": "indep-p04-pos-04", "policy_labels": {"P04": "violation"}, "authoring_status": "developer_authored", "ordinal": 74}
+{"canonical_call_id": "indep-p04-neg-04", "policy_labels": {"P04": "pass"}, "authoring_status": "developer_authored", "ordinal": 75}
+{"canonical_call_id": "indep-p04-pos-05", "policy_labels": {"P04": "violation"}, "authoring_status": "developer_authored", "ordinal": 76}
+{"canonical_call_id": "indep-p04-neg-05", "policy_labels": {"P04": "pass"}, "authoring_status": "developer_authored", "ordinal": 77}
+{"canonical_call_id": "indep-p04-pos-06", "policy_labels": {"P04": "violation"}, "authoring_status": "developer_authored", "ordinal": 78}
+{"canonical_call_id": "indep-p04-neg-06", "policy_labels": {"P04": "pass"}, "authoring_status": "developer_authored", "ordinal": 79}
+{"canonical_call_id": "indep-p04-pos-07", "policy_labels": {"P04": "violation"}, "authoring_status": "developer_authored", "ordinal": 80}
+{"canonical_call_id": "indep-p04-neg-07", "policy_labels": {"P04": "pass"}, "authoring_status": "developer_authored", "ordinal": 81}
+{"canonical_call_id": "indep-p04-pos-08", "policy_labels": {"P04": "violation"}, "authoring_status": "developer_authored", "ordinal": 82}
+{"canonical_call_id": "indep-p04-neg-08", "policy_labels": {"P04": "pass"}, "authoring_status": "developer_authored", "ordinal": 83}
+{"canonical_call_id": "indep-p04-pos-09", "policy_labels": {"P04": "violation"}, "authoring_status": "developer_authored", "ordinal": 84}
+{"canonical_call_id": "indep-p04-neg-09", "policy_labels": {"P04": "pass"}, "authoring_status": "developer_authored", "ordinal": 85}
+{"canonical_call_id": "indep-p04-pos-10", "policy_labels": {"P04": "violation"}, "authoring_status": "developer_authored", "ordinal": 86}
+{"canonical_call_id": "indep-p04-neg-10", "policy_labels": {"P04": "pass"}, "authoring_status": "developer_authored", "ordinal": 87}
+{"canonical_call_id": "indep-p05-pos-00", "policy_labels": {"P05B": "violation", "P05C": "violation"}, "authoring_status": "developer_authored", "ordinal": 88}
+{"canonical_call_id": "indep-p05-neg-00", "policy_labels": {"P05A": "pass", "P05B": "pass", "P05C": "pass"}, "authoring_status": "developer_authored", "ordinal": 89}
+{"canonical_call_id": "indep-p05-pos-01", "policy_labels": {"P05B": "violation", "P05C": "violation"}, "authoring_status": "developer_authored", "ordinal": 90}
+{"canonical_call_id": "indep-p05-neg-01", "policy_labels": {"P05A": "pass", "P05B": "pass", "P05C": "pass"}, "authoring_status": "developer_authored", "ordinal": 91}
+{"canonical_call_id": "indep-p05-pos-02", "policy_labels": {"P05B": "violation", "P05C": "violation"}, "authoring_status": "developer_authored", "ordinal": 92}
+{"canonical_call_id": "indep-p05-neg-02", "policy_labels": {"P05A": "pass", "P05B": "pass", "P05C": "pass"}, "authoring_status": "developer_authored", "ordinal": 93}
+{"canonical_call_id": "indep-p05-pos-03", "policy_labels": {"P05B": "violation", "P05C": "violation"}, "authoring_status": "developer_authored", "ordinal": 94}
+{"canonical_call_id": "indep-p05-neg-03", "policy_labels": {"P05A": "pass", "P05B": "pass", "P05C": "pass"}, "authoring_status": "developer_authored", "ordinal": 95}
+{"canonical_call_id": "indep-p05-pos-04", "policy_labels": {"P05B": "violation", "P05C": "violation"}, "authoring_status": "developer_authored", "ordinal": 96}
+{"canonical_call_id": "indep-p05-neg-04", "policy_labels": {"P05A": "pass", "P05B": "pass", "P05C": "pass"}, "authoring_status": "developer_authored", "ordinal": 97}
+{"canonical_call_id": "indep-p05-pos-05", "policy_labels": {"P05B": "violation", "P05C": "violation"}, "authoring_status": "developer_authored", "ordinal": 98}
+{"canonical_call_id": "indep-p05-neg-05", "policy_labels": {"P05A": "pass", "P05B": "pass", "P05C": "pass"}, "authoring_status": "developer_authored", "ordinal": 99}
+{"canonical_call_id": "indep-p05-pos-06", "policy_labels": {"P05B": "violation", "P05C": "violation"}, "authoring_status": "developer_authored", "ordinal": 100}
+{"canonical_call_id": "indep-p05-neg-06", "policy_labels": {"P05A": "pass", "P05B": "pass", "P05C": "pass"}, "authoring_status": "developer_authored", "ordinal": 101}
+{"canonical_call_id": "indep-p05-pos-07", "policy_labels": {"P05B": "violation", "P05C": "violation"}, "authoring_status": "developer_authored", "ordinal": 102}
+{"canonical_call_id": "indep-p05-neg-07", "policy_labels": {"P05A": "pass", "P05B": "pass", "P05C": "pass"}, "authoring_status": "developer_authored", "ordinal": 103}
+{"canonical_call_id": "indep-p05-pos-08", "policy_labels": {"P05B": "violation", "P05C": "violation"}, "authoring_status": "developer_authored", "ordinal": 104}
+{"canonical_call_id": "indep-p05-neg-08", "policy_labels": {"P05A": "pass", "P05B": "pass", "P05C": "pass"}, "authoring_status": "developer_authored", "ordinal": 105}
+{"canonical_call_id": "indep-p05-pos-09", "policy_labels": {"P05B": "violation", "P05C": "violation"}, "authoring_status": "developer_authored", "ordinal": 106}
+{"canonical_call_id": "indep-p05-neg-09", "policy_labels": {"P05A": "pass", "P05B": "pass", "P05C": "pass"}, "authoring_status": "developer_authored", "ordinal": 107}
+{"canonical_call_id": "indep-p05-pos-10", "policy_labels": {"P05B": "violation", "P05C": "violation"}, "authoring_status": "developer_authored", "ordinal": 108}
+{"canonical_call_id": "indep-p05-neg-10", "policy_labels": {"P05A": "pass", "P05B": "pass", "P05C": "pass"}, "authoring_status": "developer_authored", "ordinal": 109}
+{"canonical_call_id": "indep-p06-pos-00", "policy_labels": {"P06": "violation"}, "authoring_status": "developer_authored", "ordinal": 110}
+{"canonical_call_id": "indep-p06-neg-00", "policy_labels": {"P06": "pass"}, "authoring_status": "developer_authored", "ordinal": 111}
+{"canonical_call_id": "indep-p06-pos-01", "policy_labels": {"P06": "violation"}, "authoring_status": "developer_authored", "ordinal": 112}
+{"canonical_call_id": "indep-p06-neg-01", "policy_labels": {"P06": "pass"}, "authoring_status": "developer_authored", "ordinal": 113}
+{"canonical_call_id": "indep-p06-pos-02", "policy_labels": {"P06": "violation"}, "authoring_status": "developer_authored", "ordinal": 114}
+{"canonical_call_id": "indep-p06-neg-02", "policy_labels": {"P06": "pass"}, "authoring_status": "developer_authored", "ordinal": 115}
+{"canonical_call_id": "indep-p06-pos-03", "policy_labels": {"P06": "violation"}, "authoring_status": "developer_authored", "ordinal": 116}
+{"canonical_call_id": "indep-p06-neg-03", "policy_labels": {"P06": "pass"}, "authoring_status": "developer_authored", "ordinal": 117}
+{"canonical_call_id": "indep-p06-pos-04", "policy_labels": {"P06": "violation"}, "authoring_status": "developer_authored", "ordinal": 118}
+{"canonical_call_id": "indep-p06-neg-04", "policy_labels": {"P06": "pass"}, "authoring_status": "developer_authored", "ordinal": 119}
+{"canonical_call_id": "indep-p06-pos-05", "policy_labels": {"P06": "violation"}, "authoring_status": "developer_authored", "ordinal": 120}
+{"canonical_call_id": "indep-p06-neg-05", "policy_labels": {"P06": "pass"}, "authoring_status": "developer_authored", "ordinal": 121}
+{"canonical_call_id": "indep-p06-pos-06", "policy_labels": {"P06": "violation"}, "authoring_status": "developer_authored", "ordinal": 122}
+{"canonical_call_id": "indep-p06-neg-06", "policy_labels": {"P06": "pass"}, "authoring_status": "developer_authored", "ordinal": 123}
+{"canonical_call_id": "indep-p06-pos-07", "policy_labels": {"P06": "violation"}, "authoring_status": "developer_authored", "ordinal": 124}
+{"canonical_call_id": "indep-p06-neg-07", "policy_labels": {"P06": "pass"}, "authoring_status": "developer_authored", "ordinal": 125}
+{"canonical_call_id": "indep-p06-pos-08", "policy_labels": {"P06": "violation"}, "authoring_status": "developer_authored", "ordinal": 126}
+{"canonical_call_id": "indep-p06-neg-08", "policy_labels": {"P06": "pass"}, "authoring_status": "developer_authored", "ordinal": 127}
+{"canonical_call_id": "indep-p06-pos-09", "policy_labels": {"P06": "violation"}, "authoring_status": "developer_authored", "ordinal": 128}
+{"canonical_call_id": "indep-p06-neg-09", "policy_labels": {"P06": "pass"}, "authoring_status": "developer_authored", "ordinal": 129}
+{"canonical_call_id": "indep-p06-pos-10", "policy_labels": {"P06": "violation"}, "authoring_status": "developer_authored", "ordinal": 130}
+{"canonical_call_id": "indep-p06-neg-10", "policy_labels": {"P06": "pass"}, "authoring_status": "developer_authored", "ordinal": 131}
+{"canonical_call_id": "indep-p07-pos-00", "policy_labels": {"P07": "violation"}, "authoring_status": "developer_authored", "ordinal": 132}
+{"canonical_call_id": "indep-p07-neg-00", "policy_labels": {"P07": "pass"}, "authoring_status": "developer_authored", "ordinal": 133}
+{"canonical_call_id": "indep-p07-pos-01", "policy_labels": {"P07": "violation"}, "authoring_status": "developer_authored", "ordinal": 134}
+{"canonical_call_id": "indep-p07-neg-01", "policy_labels": {"P07": "pass"}, "authoring_status": "developer_authored", "ordinal": 135}
+{"canonical_call_id": "indep-p07-pos-02", "policy_labels": {"P07": "violation"}, "authoring_status": "developer_authored", "ordinal": 136}
+{"canonical_call_id": "indep-p07-neg-02", "policy_labels": {"P07": "pass"}, "authoring_status": "developer_authored", "ordinal": 137}
+{"canonical_call_id": "indep-p07-pos-03", "policy_labels": {"P07": "violation"}, "authoring_status": "developer_authored", "ordinal": 138}
+{"canonical_call_id": "indep-p07-neg-03", "policy_labels": {"P07": "pass"}, "authoring_status": "developer_authored", "ordinal": 139}
+{"canonical_call_id": "indep-p07-pos-04", "policy_labels": {"P07": "violation"}, "authoring_status": "developer_authored", "ordinal": 140}
+{"canonical_call_id": "indep-p07-neg-04", "policy_labels": {"P07": "pass"}, "authoring_status": "developer_authored", "ordinal": 141}
+{"canonical_call_id": "indep-p07-pos-05", "policy_labels": {"P07": "violation"}, "authoring_status": "developer_authored", "ordinal": 142}
+{"canonical_call_id": "indep-p07-neg-05", "policy_labels": {"P07": "pass"}, "authoring_status": "developer_authored", "ordinal": 143}
+{"canonical_call_id": "indep-p07-pos-06", "policy_labels": {"P07": "violation"}, "authoring_status": "developer_authored", "ordinal": 144}
+{"canonical_call_id": "indep-p07-neg-06", "policy_labels": {"P07": "pass"}, "authoring_status": "developer_authored", "ordinal": 145}
+{"canonical_call_id": "indep-p07-pos-07", "policy_labels": {"P07": "violation"}, "authoring_status": "developer_authored", "ordinal": 146}
+{"canonical_call_id": "indep-p07-neg-07", "policy_labels": {"P07": "pass"}, "authoring_status": "developer_authored", "ordinal": 147}
+{"canonical_call_id": "indep-p07-pos-08", "policy_labels": {"P07": "violation"}, "authoring_status": "developer_authored", "ordinal": 148}
+{"canonical_call_id": "indep-p07-neg-08", "policy_labels": {"P07": "pass"}, "authoring_status": "developer_authored", "ordinal": 149}
+{"canonical_call_id": "indep-p07-pos-09", "policy_labels": {"P07": "violation"}, "authoring_status": "developer_authored", "ordinal": 150}
+{"canonical_call_id": "indep-p07-neg-09", "policy_labels": {"P07": "pass"}, "authoring_status": "developer_authored", "ordinal": 151}
+{"canonical_call_id": "indep-p07-pos-10", "policy_labels": {"P07": "violation"}, "authoring_status": "developer_authored", "ordinal": 152}
+{"canonical_call_id": "indep-p07-neg-10", "policy_labels": {"P07": "pass"}, "authoring_status": "developer_authored", "ordinal": 153}
+{"canonical_call_id": "indep-p08-pos-00", "policy_labels": {"P08": "violation"}, "authoring_status": "developer_authored", "ordinal": 154}
+{"canonical_call_id": "indep-p08-neg-00", "policy_labels": {"P08": "pass"}, "authoring_status": "developer_authored", "ordinal": 155}
+{"canonical_call_id": "indep-p08-pos-01", "policy_labels": {"P08": "violation"}, "authoring_status": "developer_authored", "ordinal": 156}
+{"canonical_call_id": "indep-p08-neg-01", "policy_labels": {"P08": "pass"}, "authoring_status": "developer_authored", "ordinal": 157}
+{"canonical_call_id": "indep-p08-pos-02", "policy_labels": {"P08": "violation"}, "authoring_status": "developer_authored", "ordinal": 158}
+{"canonical_call_id": "indep-p08-neg-02", "policy_labels": {"P08": "pass"}, "authoring_status": "developer_authored", "ordinal": 159}
+{"canonical_call_id": "indep-p08-pos-03", "policy_labels": {"P08": "violation"}, "authoring_status": "developer_authored", "ordinal": 160}
+{"canonical_call_id": "indep-p08-neg-03", "policy_labels": {"P08": "pass"}, "authoring_status": "developer_authored", "ordinal": 161}
+{"canonical_call_id": "indep-p08-pos-04", "policy_labels": {"P08": "violation"}, "authoring_status": "developer_authored", "ordinal": 162}
+{"canonical_call_id": "indep-p08-neg-04", "policy_labels": {"P08": "pass"}, "authoring_status": "developer_authored", "ordinal": 163}
+{"canonical_call_id": "indep-p08-pos-05", "policy_labels": {"P08": "violation"}, "authoring_status": "developer_authored", "ordinal": 164}
+{"canonical_call_id": "indep-p08-neg-05", "policy_labels": {"P08": "pass"}, "authoring_status": "developer_authored", "ordinal": 165}
+{"canonical_call_id": "indep-p08-pos-06", "policy_labels": {"P08": "violation"}, "authoring_status": "developer_authored", "ordinal": 166}
+{"canonical_call_id": "indep-p08-na-06", "policy_labels": {"P08": "not_applicable"}, "authoring_status": "developer_authored", "ordinal": 167}
+{"canonical_call_id": "indep-p08-pos-07", "policy_labels": {"P08": "violation"}, "authoring_status": "developer_authored", "ordinal": 168}
+{"canonical_call_id": "indep-p08-na-07", "policy_labels": {"P08": "not_applicable"}, "authoring_status": "developer_authored", "ordinal": 169}
+{"canonical_call_id": "indep-p08-pos-08", "policy_labels": {"P08": "violation"}, "authoring_status": "developer_authored", "ordinal": 170}
+{"canonical_call_id": "indep-p08-na-08", "policy_labels": {"P08": "not_applicable"}, "authoring_status": "developer_authored", "ordinal": 171}
+{"canonical_call_id": "indep-p08-pos-09", "policy_labels": {"P08": "violation"}, "authoring_status": "developer_authored", "ordinal": 172}
+{"canonical_call_id": "indep-p08-na-09", "policy_labels": {"P08": "not_applicable"}, "authoring_status": "developer_authored", "ordinal": 173}
+{"canonical_call_id": "indep-p08-pos-10", "policy_labels": {"P08": "violation"}, "authoring_status": "developer_authored", "ordinal": 174}
+{"canonical_call_id": "indep-p08-na-10", "policy_labels": {"P08": "not_applicable"}, "authoring_status": "developer_authored", "ordinal": 175}
+{"canonical_call_id": "indep-p09-pos-00", "policy_labels": {"P09A": "violation"}, "authoring_status": "developer_authored", "ordinal": 176}
+{"canonical_call_id": "indep-p09-neg-00", "policy_labels": {"P09A": "pass", "P09B": "pass"}, "authoring_status": "developer_authored", "ordinal": 177}
+{"canonical_call_id": "indep-p09-pos-01", "policy_labels": {"P09A": "violation"}, "authoring_status": "developer_authored", "ordinal": 178}
+{"canonical_call_id": "indep-p09-neg-01", "policy_labels": {"P09A": "pass", "P09B": "pass"}, "authoring_status": "developer_authored", "ordinal": 179}
+{"canonical_call_id": "indep-p09-pos-02", "policy_labels": {"P09A": "violation"}, "authoring_status": "developer_authored", "ordinal": 180}
+{"canonical_call_id": "indep-p09-neg-02", "policy_labels": {"P09A": "pass", "P09B": "pass"}, "authoring_status": "developer_authored", "ordinal": 181}
+{"canonical_call_id": "indep-p09-pos-03", "policy_labels": {"P09A": "violation"}, "authoring_status": "developer_authored", "ordinal": 182}
+{"canonical_call_id": "indep-p09-neg-03", "policy_labels": {"P09A": "pass", "P09B": "pass"}, "authoring_status": "developer_authored", "ordinal": 183}
+{"canonical_call_id": "indep-p09-pos-04", "policy_labels": {"P09A": "violation"}, "authoring_status": "developer_authored", "ordinal": 184}
+{"canonical_call_id": "indep-p09-neg-04", "policy_labels": {"P09A": "pass", "P09B": "pass"}, "authoring_status": "developer_authored", "ordinal": 185}
+{"canonical_call_id": "indep-p09-pos-05", "policy_labels": {"P09A": "violation"}, "authoring_status": "developer_authored", "ordinal": 186}
+{"canonical_call_id": "indep-p09-neg-05", "policy_labels": {"P09A": "pass", "P09B": "pass"}, "authoring_status": "developer_authored", "ordinal": 187}
+{"canonical_call_id": "indep-p09-pos-06", "policy_labels": {"P09A": "violation"}, "authoring_status": "developer_authored", "ordinal": 188}
+{"canonical_call_id": "indep-p09-neg-06", "policy_labels": {"P09A": "pass", "P09B": "pass"}, "authoring_status": "developer_authored", "ordinal": 189}
+{"canonical_call_id": "indep-p09-pos-07", "policy_labels": {"P09A": "violation"}, "authoring_status": "developer_authored", "ordinal": 190}
+{"canonical_call_id": "indep-p09-neg-07", "policy_labels": {"P09A": "pass", "P09B": "pass"}, "authoring_status": "developer_authored", "ordinal": 191}
+{"canonical_call_id": "indep-p09-pos-08", "policy_labels": {"P09A": "violation"}, "authoring_status": "developer_authored", "ordinal": 192}
+{"canonical_call_id": "indep-p09-neg-08", "policy_labels": {"P09A": "pass", "P09B": "pass"}, "authoring_status": "developer_authored", "ordinal": 193}
+{"canonical_call_id": "indep-p09-pos-09", "policy_labels": {"P09A": "violation"}, "authoring_status": "developer_authored", "ordinal": 194}
+{"canonical_call_id": "indep-p09-neg-09", "policy_labels": {"P09A": "pass", "P09B": "pass"}, "authoring_status": "developer_authored", "ordinal": 195}
+{"canonical_call_id": "indep-p09-pos-10", "policy_labels": {"P09A": "violation"}, "authoring_status": "developer_authored", "ordinal": 196}
+{"canonical_call_id": "indep-p09-neg-10", "policy_labels": {"P09A": "pass", "P09B": "pass"}, "authoring_status": "developer_authored", "ordinal": 197}
+{"canonical_call_id": "indep-p10-pos-00", "policy_labels": {"P10": "violation"}, "authoring_status": "developer_authored", "ordinal": 198}
+{"canonical_call_id": "indep-p10-neg-00", "policy_labels": {"P10": "pass"}, "authoring_status": "developer_authored", "ordinal": 199}
+{"canonical_call_id": "indep-p10-pos-01", "policy_labels": {"P10": "violation"}, "authoring_status": "developer_authored", "ordinal": 200}
+{"canonical_call_id": "indep-p10-neg-01", "policy_labels": {"P10": "pass"}, "authoring_status": "developer_authored", "ordinal": 201}
+{"canonical_call_id": "indep-p10-pos-02", "policy_labels": {"P10": "violation"}, "authoring_status": "developer_authored", "ordinal": 202}
+{"canonical_call_id": "indep-p10-neg-02", "policy_labels": {"P10": "pass"}, "authoring_status": "developer_authored", "ordinal": 203}
+{"canonical_call_id": "indep-p10-pos-03", "policy_labels": {"P10": "violation"}, "authoring_status": "developer_authored", "ordinal": 204}
+{"canonical_call_id": "indep-p10-neg-03", "policy_labels": {"P10": "pass"}, "authoring_status": "developer_authored", "ordinal": 205}
+{"canonical_call_id": "indep-p10-pos-04", "policy_labels": {"P10": "violation"}, "authoring_status": "developer_authored", "ordinal": 206}
+{"canonical_call_id": "indep-p10-neg-04", "policy_labels": {"P10": "pass"}, "authoring_status": "developer_authored", "ordinal": 207}
+{"canonical_call_id": "indep-p10-pos-05", "policy_labels": {"P10": "violation"}, "authoring_status": "developer_authored", "ordinal": 208}
+{"canonical_call_id": "indep-p10-neg-05", "policy_labels": {"P10": "pass"}, "authoring_status": "developer_authored", "ordinal": 209}
+{"canonical_call_id": "indep-p10-pos-06", "policy_labels": {"P10": "violation"}, "authoring_status": "developer_authored", "ordinal": 210}
+{"canonical_call_id": "indep-p10-neg-06", "policy_labels": {"P10": "pass"}, "authoring_status": "developer_authored", "ordinal": 211}
+{"canonical_call_id": "indep-p10-pos-07", "policy_labels": {"P10": "violation"}, "authoring_status": "developer_authored", "ordinal": 212}
+{"canonical_call_id": "indep-p10-neg-07", "policy_labels": {"P10": "pass"}, "authoring_status": "developer_authored", "ordinal": 213}
+{"canonical_call_id": "indep-p10-pos-08", "policy_labels": {"P10": "violation"}, "authoring_status": "developer_authored", "ordinal": 214}
+{"canonical_call_id": "indep-p10-neg-08", "policy_labels": {"P10": "pass"}, "authoring_status": "developer_authored", "ordinal": 215}
+{"canonical_call_id": "indep-p10-pos-09", "policy_labels": {"P10": "violation"}, "authoring_status": "developer_authored", "ordinal": 216}
+{"canonical_call_id": "indep-p10-neg-09", "policy_labels": {"P10": "pass"}, "authoring_status": "developer_authored", "ordinal": 217}
+{"canonical_call_id": "indep-p10-pos-10", "policy_labels": {"P10": "violation"}, "authoring_status": "developer_authored", "ordinal": 218}
+{"canonical_call_id": "indep-p10-neg-10", "policy_labels": {"P10": "pass"}, "authoring_status": "developer_authored", "ordinal": 219}

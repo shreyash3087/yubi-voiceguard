@@ -1,0 +1,168 @@
+{
+  "imported_sources": {
+    "callopeningdetx": {
+      "dataset_name": "CallOpeningDetX",
+      "source_url": "https://huggingface.co/datasets/CobuildX-AI/CallOpeningDetX",
+      "licence": "CDLA-Permissive-2.0",
+      "version": "main",
+      "files": {
+        "dev.jsonl": {
+          "url": "https://huggingface.co/datasets/CobuildX-AI/CallOpeningDetX/resolve/main/data/dev.jsonl",
+          "bytes": 4246038,
+          "sha256": "0705935f7943055d16453df873360e85c9261e0813c360b1bc8f346c322add6e"
+        },
+        "test.jsonl": {
+          "url": "https://huggingface.co/datasets/CobuildX-AI/CallOpeningDetX/resolve/main/data/test.jsonl",
+          "bytes": 5439521,
+          "sha256": "ed7d9f2a529d0dcefbe016ff26a91c2a7f89e74a5fedd52de7299529932f22c6"
+        }
+      }
+    },
+    "openvoicecs_bench": {
+      "dataset_name": "OpenVoiceCS-Bench",
+      "source_url": "https://github.com/0daycloud/openvoicecs-bench",
+      "licence": "CC-BY-4.0 (data) / Apache-2.0 (code)",
+      "version": "main-v0.2",
+      "files": {
+        "oracle_text.json": {
+          "url": "https://raw.githubusercontent.com/0daycloud/openvoicecs-bench/main/data/openvoicecs/baselines/oracle_text.json",
+          "bytes": 4787710,
+          "sha256": "cb82ac719bb37f4c450963633e32b9a336212d26ee3d8be62c830a4533098711"
+        },
+        "noop_text.json": {
+          "url": "https://raw.githubusercontent.com/0daycloud/openvoicecs-bench/main/data/openvoicecs/baselines/noop_text.json",
+          "bytes": 4886067,
+          "sha256": "fe1f1f3e631b65165885871688bd2ca964059cbb6fc18b2f140f5615b40ff920"
+        }
+      }
+    },
+    "cx_comply": {
+      "dataset_name": "CX-Comply",
+      "source_url": "https://huggingface.co/datasets/Immortalis/cx-comply",
+      "licence": "Apache-2.0",
+      "version": "main",
+      "files": {
+        "train.jsonl": {
+          "url": "https://huggingface.co/datasets/Immortalis/cx-comply/resolve/main/data/train.jsonl",
+          "bytes": 184674,
+          "sha256": "9e165eb067368532fc06334543e90558a362d5c194375321d1ef43f0466772ca"
+        },
+        "valid.jsonl": {
+          "url": "https://huggingface.co/datasets/Immortalis/cx-comply/resolve/main/data/valid.jsonl",
+          "bytes": 37942,
+          "sha256": "119125e9e42228572ff971b9708f3dc804fde34388a93dbc90d7f77f8209e76a"
+        },
+        "test.jsonl": {
+          "url": "https://huggingface.co/datasets/Immortalis/cx-comply/resolve/main/data/test.jsonl",
+          "bytes": 42105,
+          "sha256": "1b000ceb88954f8a32767a695acfa2d59c0507ca8704afd8d44a271b186a09a7"
+        }
+      }
+    },
+    "apptek_callcenter": {
+      "dataset_name": "AppTek-CallCenter-Dialogues",
+      "source_url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues",
+      "licence": "CC-BY-SA-4.0",
+      "version": "main",
+      "files": {
+        "metadata.jsonl": {
+          "url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues/resolve/main/metadata.jsonl",
+          "bytes": 6949774,
+          "sha256": "629e9cd433ad2f7bd959c15077d4f878d435093f9f0dacc833898b12ce833e02"
+        },
+        "diar_en-AU.jsonl": {
+          "url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues/resolve/main/diarization/en-AU/metadata.jsonl",
+          "bytes": 1156700,
+          "sha256": "4917f4faf471c0bd0873429f3677a20ab50fff6fbb053dab47213364d074a61e"
+        },
+        "diar_en-CA.jsonl": {
+          "url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues/resolve/main/diarization/en-CA/metadata.jsonl",
+          "bytes": 1171516,
+          "sha256": "df393ef9b8b86ba909eb0f3c14bd7685cb3bbb992d86e455d8bc231e4cf78dbc"
+        },
+        "diar_en-CN.jsonl": {
+          "url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues/resolve/main/diarization/en-CN/metadata.jsonl",
+          "bytes": 996520,
+          "sha256": "b463b0bc7059d8a0c7132bb585007a48fafb6f469a8ce0757dfeec2953b2f66b"
+        },
+        "diar_en-GB.jsonl": {
+          "url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues/resolve/main/diarization/en-GB/metadata.jsonl",
+          "bytes": 1412705,
+          "sha256": "031db8f8daf2c9bb34b00d9ee3adbc1138a65b81472a9ccbb7f5a45b6da470c2"
+        },
+        "diar_en-GB_SCT.jsonl": {
+          "url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues/resolve/main/diarization/en-GB_SCT/metadata.jsonl",
+          "bytes": 1524478,
+          "sha256": "0d3671899cf8599f955e03ef8b399fbc83cdf0333c5c5cd7fd41047f7873f879"
+        },
+        "diar_en-GB_WLS.jsonl": {
+          "url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues/resolve/main/diarization/en-GB_WLS/metadata.jsonl",
+          "bytes": 1499699,
+          "sha256": "1023585d0bca0279faf4900cff9682f49fc2470254d6ea21a180170845f162a7"
+        },
+        "diar_en-IE.jsonl": {
+          "url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues/resolve/main/diarization/en-IE/metadata.jsonl",
+          "bytes": 1338026,
+          "sha256": "dc70efa642c9c93f28f98a8bdd7c8026cb3c9132d948a236a3d51a91579b4e59"
+        },
+        "diar_en-IN.jsonl": {
+          "url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues/resolve/main/diarization/en-IN/metadata.jsonl",
+          "bytes": 1198658,
+          "sha256": "cebe18a046b379a746cb4ddb14650b578a43330b16fc9a8ad7377863fba8e2ee"
+        },
+        "diar_en-MX.jsonl": {
+          "url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues/resolve/main/diarization/en-MX/metadata.jsonl",
+          "bytes": 1086209,
+          "sha256": "916dd84f2ff585ec6adb42ad984ac2cee31b350f91aa305f10384558463a0b9f"
+        },
+        "diar_en-SG.jsonl": {
+          "url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues/resolve/main/diarization/en-SG/metadata.jsonl",
+          "bytes": 1120697,
+          "sha256": "8c0cb509bd1985f5cb4ccc4890724965c48f1e64fc2680fe07fb17eae6dbf70f"
+        },
+        "diar_en-US_Aave.jsonl": {
+          "url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues/resolve/main/diarization/en-US_Aave/metadata.jsonl",
+          "bytes": 1262490,
+          "sha256": "a32c6f55acf9609083631420b26de3549a3bcaec0144ddd49299229d2c8574a3"
+        },
+        "diar_en-US_General.jsonl": {
+          "url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues/resolve/main/diarization/en-US_General/metadata.jsonl",
+          "bytes": 1266973,
+          "sha256": "0cfc86c153567d27de43846a544e8939e69a756cb454fea7c0fc835e35338fbb"
+        },
+        "diar_en-US_Southern.jsonl": {
+          "url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues/resolve/main/diarization/en-US_Southern/metadata.jsonl",
+          "bytes": 1279878,
+          "sha256": "8f9d5b7a62bbf88c1f1c4ec22c8eefb639fca6f7bbec4d7a13945e99cbf566be"
+        },
+        "diar_en-ZA.jsonl": {
+          "url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues/resolve/main/diarization/en-ZA/metadata.jsonl",
+          "bytes": 1120055,
+          "sha256": "81ae962dca05a404e95e0116e8886f2eb1803ebfba8bca64453b98b767b1710d"
+        }
+      }
+    }
+  },
+  "skipped_gated_or_restricted": {
+    "insure_dial": {
+      "source_url": "https://huggingface.co/datasets/dataframer/insure-dial",
+      "status": "gated_auth_required",
+      "reason": "HuggingFace gated:auto; requires user authentication and terms acceptance."
+    },
+    "icfd_31k": {
+      "source_url": "https://huggingface.co/datasets/rishia2220/icfd-31k",
+      "status": "gated_auth_and_large",
+      "reason": "HuggingFace gated:auto, custom licence, and 1M-10M scale (>500 MB)."
+    },
+    "healthcall": {
+      "source_url": "https://github.com/nikolalackovic/HealthCall",
+      "status": "restricted_licence",
+      "reason": "Significant use and redistribution restrictions."
+    },
+    "vartalaap": {
+      "source_url": "https://huggingface.co/datasets/kapturecx/Vartalaap",
+      "status": "restricted_licence",
+      "reason": "Significant use and redistribution restrictions."
+    }
+  }
+}

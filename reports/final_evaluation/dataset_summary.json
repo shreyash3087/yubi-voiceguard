@@ -1,0 +1,16 @@
+{
+  "unified_records": 7261,
+  "independent_test_cases": 220,
+  "sources": {
+    "CallOpeningDetX": 3062,
+    "OpenVoiceCS-Bench": 77,
+    "CX-Comply": 403,
+    "AppTek-CallCenter-Dialogues": 2619,
+    "Yubi-Synthetic-GapFill": 1100
+  },
+  "gold_status": {
+    "unlabelled": 5344,
+    "partial_gold": 817,
+    "synthetic_gold": 1100
+  }
+}

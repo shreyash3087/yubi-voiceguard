@@ -1,0 +1,9 @@
+{
+  "name": "Yubi Voice Safety Unified Benchmark",
+  "version": "1.0.0",
+  "records_sha256": "32b2b6afcbcdfb6542e545b703a84fd1a2a8cecf545c2939b938c17381caa637",
+  "total_records": 7261,
+  "usable_gold_records": 1917,
+  "unlabelled_records": 5344,
+  "rejected_records": 379
+}

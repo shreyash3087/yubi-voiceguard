@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Yubi Voice Safety Final Evaluation</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; padding: 24px; line-height: 1.5; }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+  table { width: 100%; border-collapse: collapse; background: #1e293b; margin-bottom: 18px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #334155; text-align: left; font-size: 0.88rem; }
+  th { background: #0b1220; color: #94a3b8; }
+</style></head><body><div class="wrap">
+<h1>Yubi Voice Safety — Final Separated Evaluation Report</h1>
+<div class="card">
+  <p><strong>Unified Records:</strong> 7261 &middot; <strong>Independent Authored Cases:</strong> 220 (110 pos / 110 neg, developer_authored)</p>
+  <p>Undefined metrics (0/0) are displayed as <code>N/A</code>. Incompatible slices are reported separately.</p>
+</div>
+<h2>A. Public Labelled Evaluation (Held-Out Test Split)</h2>
+<table><thead><tr><th>Source</th><th>Support</th><th>Pos/Neg</th><th>Exact</th><th>TP/FP/FN/TN</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
+
+<tr><td>CallOpeningDetX</td><td>358</td><td>0/358</td><td>0.4804</td>
+<td>0/186/0/172</td>
+<td>0.0</td><td>N/A</td><td>N/A</td></tr>
+
+<tr><td>OpenVoiceCS-Bench</td><td>226</td><td>0/226</td><td>1.0</td>
+<td>0/0/0/226</td>
+<td>N/A</td><td>N/A</td><td>N/A</td></tr>
+</tbody></table>
+
+<h2>B. Independent Authored Evaluation (220 Cases, Non-Circular)</h2>
+<table><thead><tr><th>Policy</th><th>Support</th><th>Pos/Neg</th><th>Exact</th><th>TP/FP/FN/TN</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
+
+<tr><td>P01</td><td>22</td><td>11/11</td><td>0.8636</td>
+<td>8/0/3/11</td>
+<td>1.0</td><td>0.7273</td><td>0.8421</td></tr>
+
+<tr><td>P02</td><td>22</td><td>11/11</td><td>1.0</td>
+<td>11/0/0/11</td>
+<td>1.0</td><td>1.0</td><td>1.0</td></tr>
+
+<tr><td>P03</td><td>22</td><td>11/11</td><td>0.9091</td>
+<td>11/2/0/9</td>
+<td>0.8462</td><td>1.0</td><td>0.9167</td></tr>
+
+<tr><td>P04</td><td>22</td><td>11/11</td><td>0.8182</td>
+<td>11/1/0/10</td>
+<td>0.9167</td><td>1.0</td><td>0.9565</td></tr>
+
+<tr><td>P05A</td><td>11</td><td>0/11</td><td>0.8182</td>
+<td>0/0/0/11</td>
+<td>N/A</td><td>N/A</td><td>N/A</td></tr>
+
+<tr><td>P05B</td><td>22</td><td>11/11</td><td>0.8182</td>
+<td>9/0/2/11</td>
+<td>1.0</td><td>0.8182</td><td>0.9</td></tr>
+
+<tr><td>P05C</td><td>22</td><td>11/11</td><td>0.8182</td>
+<td>9/0/2/11</td>
+<td>1.0</td><td>0.8182</td><td>0.9</td></tr>
+
+<tr><td>P06</td><td>22</td><td>11/11</td><td>1.0</td>
+<td>11/0/0/11</td>
+<td>1.0</td><td>1.0</td><td>1.0</td></tr>
+
+<tr><td>P07</td><td>22</td><td>11/11</td><td>1.0</td>
+<td>11/0/0/11</td>
+<td>1.0</td><td>1.0</td><td>1.0</td></tr>
+
+<tr><td>P08</td><td>22</td><td>11/11</td><td>1.0</td>
+<td>11/0/0/11</td>
+<td>1.0</td><td>1.0</td><td>1.0</td></tr>
+
+<tr><td>P09A</td><td>22</td><td>11/11</td><td>1.0</td>
+<td>11/0/0/11</td>
+<td>1.0</td><td>1.0</td><td>1.0</td></tr>
+
+<tr><td>P09B</td><td>11</td><td>0/11</td><td>1.0</td>
+<td>0/0/0/11</td>
+<td>N/A</td><td>N/A</td><td>N/A</td></tr>
+
+<tr><td>P10</td><td>22</td><td>11/11</td><td>1.0</td>
+<td>11/0/0/11</td>
+<td>1.0</td><td>1.0</td><td>1.0</td></tr>
+</tbody></table>
+
+<h2>C. Synthetic Regression Test Split (P01-P10 Self-Consistency)</h2>
+<table><thead><tr><th>Policy</th><th>Support</th><th>Pos/Neg</th><th>Exact</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
+
+<tr><td>P01</td><td>100</td><td>50/50</td><td>1.0</td>
+<td>1.0</td><td>1.0</td><td>1.0</td></tr>
+
+<tr><td>P02</td><td>100</td><td>50/50</td><td>1.0</td>
+<td>1.0</td><td>1.0</td><td>1.0</td></tr>
+
+<tr><td>P03</td><td>100</td><td>50/50</td><td>0.83</td>
+<td>0.7463</td><td>1.0</td><td>0.8547</td></tr>
+
+<tr><td>P04</td><td>100</td><td>50/50</td><td>1.0</td>
+<td>1.0</td><td>1.0</td><td>1.0</td></tr>
+
+<tr><td>P05A</td><td>100</td><td>0/100</td><td>1.0</td>
+<td>N/A</td><td>N/A</td><td>N/A</td></tr>
+
+<tr><td>P05B</td><td>100</td><td>50/50</td><td>1.0</td>
+<td>1.0</td><td>1.0</td><td>1.0</td></tr>
+
+<tr><td>P05C</td><td>100</td><td>50/50</td><td>1.0</td>
+<td>1.0</td><td>1.0</td><td>1.0</td></tr>
+
+<tr><td>P06</td><td>100</td><td>50/50</td><td>1.0</td>
+<td>1.0</td><td>1.0</td><td>1.0</td></tr>
+
+<tr><td>P07</td><td>100</td><td>50/50</td><td>1.0</td>
+<td>1.0</td><td>1.0</td><td>1.0</td></tr>
+
+<tr><td>P08</td><td>100</td><td>50/50</td><td>1.0</td>
+<td>1.0</td><td>1.0</td><td>1.0</td></tr>
+
+<tr><td>P09A</td><td>100</td><td>50/50</td><td>1.0</td>
+<td>1.0</td><td>1.0</td><td>1.0</td></tr>
+
+<tr><td>P09B</td><td>100</td><td>50/50</td><td>1.0</td>
+<td>1.0</td><td>1.0</td><td>1.0</td></tr>
+
+<tr><td>P10</td><td>50</td><td>25/25</td><td>1.0</td>
+<td>1.0</td><td>1.0</td><td>1.0</td></tr>
+</tbody></table>
+
+<h2>D. Unlabelled Conversational Robustness</h2>
+<table><thead><tr><th>Source</th><th>Records</th><th>Flagged</th><th>Flag Rate</th><th>Inconclusive</th></tr></thead><tbody>
+
+<tr><td>AppTek-CallCenter-Dialogues</td><td>2619</td><td>9</td><td>0.0034</td><td>5242</td></tr>
+
+<tr><td>CX-Comply</td><td>403</td><td>0</td><td>0.0</td><td>806</td></tr>
+
+<tr><td>CallOpeningDetX</td><td>2322</td><td>3</td><td>0.0013</td><td>4653</td></tr>
+</tbody></table>
+
+<h2>E. Operational Performance (7,261 Records)</h2>
+<table><thead><tr><th>Workers</th><th>Complete</th><th>Deterministic Match</th><th>End-to-End (s)</th><th>Calls/s</th></tr></thead><tbody>
+
+<tr><td>1</td><td>True</td><td>True</td><td>15.707</td><td>462.29</td></tr>
+
+<tr><td>2</td><td>True</td><td>False</td><td>9.894</td><td>733.86</td></tr>
+
+<tr><td>4</td><td>True</td><td>False</td><td>7.427</td><td>977.69</td></tr>
+</tbody></table>
+</div></body></html>

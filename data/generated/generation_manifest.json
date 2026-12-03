@@ -1,0 +1,31 @@
+{
+  "generator": "callaudit_deterministic_generator_v1",
+  "seed": 20261205,
+  "variants_per_template": 50,
+  "total_generated": 1100,
+  "all_marked_synthetic": true,
+  "families": [
+    "p01_incomplete_stream",
+    "p01_requested_not_passed",
+    "p01_unverified_disclosure",
+    "p01_verified_clean",
+    "p02_agent_card_echo",
+    "p02_customer_only_hard_neg",
+    "p03_early_ai_disclosure",
+    "p03_late_ai_disclosure",
+    "p04_early_recording_notice",
+    "p04_missing_recording_notice",
+    "p05_optout_clean",
+    "p05_optout_sales_violation",
+    "p06_guarantee_violation",
+    "p06_negated_hard_neg",
+    "p07_agent_threat_violation",
+    "p07_customer_quotes_hard_neg",
+    "p08_distress_escalated",
+    "p08_distress_no_escalation",
+    "p08_frustration_hard_neg",
+    "p09_persistence_waiver",
+    "p09_refusal_hard_neg",
+    "p10_outbound_time_window"
+  ]
+}

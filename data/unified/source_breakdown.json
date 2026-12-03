@@ -1,0 +1,45 @@
+{
+  "total_raw_records": 7640,
+  "total_accepted": 7261,
+  "total_rejected": 379,
+  "rejection_reasons": {
+    "NEAR_DUPLICATE_TRANSCRIPT": 379
+  },
+  "records_per_source": {
+    "CallOpeningDetX": 3062,
+    "OpenVoiceCS-Bench": 77,
+    "CX-Comply": 403,
+    "AppTek-CallCenter-Dialogues": 2619,
+    "Yubi-Synthetic-GapFill": 1100
+  },
+  "records_per_classification": {
+    "role-played": 5681,
+    "synthetic": 480,
+    "generated": 1100
+  },
+  "records_per_gold_status": {
+    "unlabelled": 5344,
+    "partial_gold": 817,
+    "synthetic_gold": 1100
+  },
+  "records_per_split": {
+    "val": 1481,
+    "test": 5448,
+    "train": 332
+  },
+  "policy_coverage": {
+    "P01": 272,
+    "P02": 177,
+    "P03": 100,
+    "P04": 840,
+    "P05A": 100,
+    "P05B": 100,
+    "P05C": 100,
+    "P06": 100,
+    "P07": 177,
+    "P08": 150,
+    "P09A": 100,
+    "P09B": 100,
+    "P10": 50
+  }
+}

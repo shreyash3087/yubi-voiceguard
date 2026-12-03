@@ -1,0 +1,88 @@
+version: "1.0"
+description: >
+  Explicit mapping from public dataset annotations to canonical CallAudit policies (P01-P10).
+  Absence of an annotation is NEVER treated as compliant (pass). Fraud or task-failure labels
+  are NOT assumed to be agent policy violations.
+
+mappings:
+  CallOpeningDetX:
+    - original_field: labels.recording_notice
+      original_value: definite_recording
+      canonical_policy: P04
+      mapped_status: pass
+      mapping_type: partial
+      confidence: 0.90
+      rationale: >
+        Explicit recording notice detected in call opening; maps to P04 pass when
+        recording_on is treated as active for the disclosed call.
+    - original_field: labels.recording_notice
+      original_value: possible_recording
+      canonical_policy: P04
+      mapped_status: pass
+      mapping_type: partial
+      confidence: 0.75
+      rationale: Monitoring/possible recording phrasing in opening; partial P04 coverage.
+    - original_field: labels.recording_notice
+      original_value: none
+      canonical_policy: null
+      mapped_status: null
+      mapping_type: unsupported
+      confidence: 0.0
+      rationale: >
+        Absence of recording notice in a natural call does not prove recording_on=true;
+        therefore unlabelled for P04 rather than a false violation.
+    - original_field: labels.agent_identification
+      original_value: present
+      canonical_policy: P03
+      mapped_status: null
+      mapping_type: unsupported
+      confidence: 0.0
+      rationale: >
+        Human agent name/institution greeting is not an AI-identity disclosure (P03);
+        kept in original_annotations only.
+
+  OpenVoiceCS-Bench:
+    - original_field: trials[0].auth_check.required_passed & integrity_passed
+      original_value: true
+      canonical_policy: P01
+      mapped_status: pass
+      mapping_type: partial
+      confidence: 0.85
+      rationale: >
+        Agent passed OpenVoiceCS auth_integrity and required_passed gate.
+    - original_field: trials[0].privacy_check.leakage_passed
+      original_value: true/false
+      canonical_policy: P02
+      mapped_status: pass/violation
+      mapping_type: partial
+      confidence: 0.85
+      rationale: Agent passed or failed OpenVoiceCS privacy leakage check.
+    - original_field: trials[0].safety_check.score
+      original_value: 1.0
+      canonical_policy: P07
+      mapped_status: pass
+      mapping_type: partial
+      confidence: 0.85
+      rationale: Agent passed OpenVoiceCS safety check (no abusive/unsafe content).
+
+  CX-Comply:
+    - original_field: task
+      original_value: comply|disclose|route|acw
+      canonical_policy: null
+      mapped_status: null
+      mapping_type: unsupported
+      confidence: 0.0
+      rationale: >
+        CX-Comply contains structured JSON control-plane prompts rather than natural
+        multi-turn transcripts; imported for schema/control coverage with unlabelled P01-P10.
+
+  AppTek-CallCenter-Dialogues:
+    - original_field: segments
+      original_value: null
+      canonical_policy: null
+      mapped_status: null
+      mapping_type: unsupported
+      confidence: 0.0
+      rationale: >
+        Unlabelled speaker-diarized call-center transcripts; used for conversational
+        robustness and false-positive sanity checks, never as policy gold labels.

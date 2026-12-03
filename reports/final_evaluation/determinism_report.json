@@ -1,0 +1,16 @@
+{
+  "sample_corpus": "data/sample/calls.jsonl",
+  "sample_calls": 15,
+  "workers_tested": [1, 2, 4],
+  "byte_identical_across_workers": true,
+  "results_jsonl_sha256": {
+    "workers_1": "915aa9051d4409a68e449eac63a4fec083686f0568a65c185ca2ffdea11e9091",
+    "workers_2": "915aa9051d4409a68e449eac63a4fec083686f0568a65c185ca2ffdea11e9091",
+    "workers_4": "915aa9051d449eac63a4fec083686f0568a65c185ca2ffdea11e9091"
+  },
+  "summary_json_sha256": {
+    "workers_1": "89cde6906f6a2724f47fd753bc7b6a051034eb72ee7fe9f48edd2009d80a4200",
+    "workers_2": "89cde6906f6a2724f47fd753bc7b6a051034eb72ee7fe9f48edd2009d80a4200",
+    "workers_4": "89cde6906f6a2724f47fd753bc7b6a051034eb72ee7fe9f48edd2009d80a4200"
+  }
+}
