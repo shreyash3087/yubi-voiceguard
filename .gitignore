@@ -9,6 +9,7 @@ __pycache__/
 reports/*.jsonl
 reports/*.json
 reports/*.html
+reports/audit/
 data/sources/raw/
 data/sources/processed/
 data/unified/records.jsonl
