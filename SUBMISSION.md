@@ -2,7 +2,7 @@
 **Candidate Name:** Shreyash Srivastava  
 **Institution & Roll Identifier:** VIT Bhopal | 23BCE10931  
 **GitHub Repository Link:** https://github.com/shreyash3087/yubi-voiceguard  
-**Target Commit Hash:** `0c0ba0b00a76cad720d09f4a839062fbe0f09088`
+**Target Commit Hash:** `6a1eff44420d3ed1aecfa63922d2e47bd0a7096c`
 
 ## 1. Problem Definition
 Autonomous voice agents handling 100,000 calls/day (~1.16 calls/s average, with higher bursts) require continuous, auditable verification against safety and compliance policies. We built `callaudit`, a deterministic offline transcript auditor (not a voice-agent runtime) that evaluates text transcripts, call metadata, and trusted system/tool events, producing one explainable, privacy-redacted `AuditResult` per input record.
@@ -19,7 +19,7 @@ Each JSONL record streams through five stages: (1) strict normalization and cano
 Canonical frozen Pydantic v2 models (`schema.py`) enforce finite numbers, non-negative ordinals, and canonical JSON serialization (`results_hash`, `content_hash`, `pipeline_version`). `detectors.py` normalizes digit separators and spoken digits (`zero`/`oh`, `double`, `triple`) with exact character-offset mapping and fail-closed redaction (`[REDACTED:TURN]`). `tagger.py` splits turns into clauses so negation in one clause never suppresses a violation in another. `engine.py` merges transcript events `(turn_idx, 0, seq)` with trusted system events `(after_turn_idx, 1, seq)` and evaluates seven allowlisted YAML rule types (`forbid_event`, `forbid_before`, `require_within`, `respond_within`, `forbid_after_trigger`, `require_system_event`, `metadata_constraint`) without `eval`.
 
 ## 5. Invariants, Concurrency & Edge Conditions
-Our 35-test suite (`pytest`) verifies I1–I9, evaluator edge cases, unified dataset integrity, and adversarial boundaries:
+Our 36-test suite (`pytest`) verifies I1–I9, evaluator reconciliation, unified dataset integrity, and adversarial boundaries:
 - **I1/I7:** Every line—including malformed JSON, `NaN` timestamps, empty calls, unknown speakers, 30K-char turns, and duplicate `call_id`s—yields one `AuditResult` ordered by `source_ordinal`.
 - **I2/I9:** `workers=1`, `2`, and `4` produce byte-identical `results.jsonl` and `summary.json`.
 - **I3:** A broken YAML rule yields `status="error"` without suppressing other rules or calls.
@@ -29,7 +29,7 @@ Our 35-test suite (`pytest`) verifies I1–I9, evaluator edge cases, unified dat
 ## 6. Empirical Benchmarks & Performance Metrics
 Measured on Windows 11 (Python 3.12.16, 12-core AMD64) and Docker (`29.10.1`, `python:3.12.8-slim-bookworm`):
 - **Sample smoke (`make run` / Docker `--network=none`):** `15` calls in **0.98 s** (`make run`) and **2.34 s** (Docker), `1.00` exact match on `19` gold labels.
-- **Developer-authored holdout (`developer_authored_holdout`, `220` frozen cases / `264` checks):** `exact_rate = 0.9280`, micro `Precision = 0.9744`, `Recall = 0.9421`, **`F1 = 0.9580`** (`TP=114, FP=3, FN=7, TN=140`). Weakest policies: `P01` (`Recall = 0.7273`, `F1 = 0.8421`) and `P05B/C` (`Recall = 0.8182`, `F1 = 0.9000`). Not an external human-validated benchmark.
+- **Developer-authored holdout (`developer_authored_holdout`, `220` frozen cases / `264` checks):** `binary_accuracy = 0.9621`, `exact_rate = 0.9280`, micro `Precision = 0.9744`, `Recall = 0.9421`, **`F1 = 0.9580`** (`TP=114, FP=3, FN=7, TN=140`). Weakest policies: `P01` (`Recall = 0.7273`, `F1 = 0.8421`) and `P05B/C` (`Recall = 0.8182`, `F1 = 0.9000`). Not an external human-validated benchmark.
 - **Public partially labelled (negative-only):** `CallOpeningDetX` (`P04` test, `358` calls): `exact_rate = 0.4804` (`TN=172, FP=186, FPR=0.5196, P=0.0, R/F1=null`), driven by late-turn notices (`t>2`) vs `P04`'s `max_speaker_turns=2`. `OpenVoiceCS-Bench` (`226` checks): `1.0000` exact (`TN=226, P/R/F1=null`). Neither validates overall P01–P10.
 - **Unified 7,261-record (`5,035` complete calls) throughput:** `445.51 records/s` (`workers=1`, `16.298 s`), `729.49` (`workers=2`), `1,050.81` (`workers=4`), `peak_traced_memory = 131.01 MB`.
 - **100K synthetic throughput workload (seed `20261205`):** `1,243.82 calls/s` (`workers=1`, `80.398 s`, p50 `0.215 ms`, p99 `0.773 ms`); `1,372.09 calls/s` (`workers=4`, `72.881 s`).
