@@ -67,27 +67,33 @@
   ],
   "unlabelled_robustness": {
     "AppTek-CallCenter-Dialogues": {
-      "count": 2619,
-      "calls_with_findings": 9,
-      "flag_rate": 0.0034,
-      "inconclusive_outcomes": 5242,
+      "records_count": 2619,
+      "total_policy_evaluations": 34047,
+      "records_with_findings": 9,
+      "record_flag_rate": 0.0034,
+      "inconclusive_policy_outcomes": 5242,
+      "inconclusive_outcome_rate": 0.154,
       "top_flagged_policies": {
         "P06": 5,
         "P02": 4
       }
     },
     "CX-Comply": {
-      "count": 403,
-      "calls_with_findings": 0,
-      "flag_rate": 0.0,
-      "inconclusive_outcomes": 806,
+      "records_count": 403,
+      "total_policy_evaluations": 5239,
+      "records_with_findings": 0,
+      "record_flag_rate": 0.0,
+      "inconclusive_policy_outcomes": 806,
+      "inconclusive_outcome_rate": 0.1538,
       "top_flagged_policies": {}
     },
     "CallOpeningDetX": {
-      "count": 2322,
-      "calls_with_findings": 3,
-      "flag_rate": 0.0013,
-      "inconclusive_outcomes": 4653,
+      "records_count": 2322,
+      "total_policy_evaluations": 30186,
+      "records_with_findings": 3,
+      "record_flag_rate": 0.0013,
+      "inconclusive_policy_outcomes": 4653,
+      "inconclusive_outcome_rate": 0.1541,
       "top_flagged_policies": {
         "P06": 2,
         "P02": 1

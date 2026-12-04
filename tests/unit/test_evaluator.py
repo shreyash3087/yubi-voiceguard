@@ -60,3 +60,20 @@ def test_partially_annotated_and_multiple_violations_per_call() -> None:
     assert res["per_policy"]["P04"]["recall"] is None
     assert res["summary"]["macro"]["defined_precision_classes"] == 3
     assert res["summary"]["macro"]["defined_recall_classes"] == 3
+
+
+def test_binary_vs_exact_reconciliation_with_abstention() -> None:
+    """Inconclusive/not_applicable on a non-violation gold label must reconcile cleanly."""
+    pairs = [
+        ("P04", "ds", "synthetic", "violation", "violation"),
+        ("P04", "ds", "synthetic", "pass", "pass"),
+        ("P04", "ds", "synthetic", "pass", "inconclusive"),
+    ]
+    res = evaluate_predictions(pairs)
+    m = res["per_policy"]["P04"]
+    assert m["confusion_matrix"] == {"tp": 1, "fp": 0, "fn": 0, "tn": 2}
+    assert m["binary_accuracy"] == 1.0  # (1+2)/3
+    assert m["exact_matches"] == 2
+    assert m["abstain_mismatch"] == 1
+    assert m["exact_rate"] == round(2 / 3, 4)
+    assert m["exact_matches"] + m["abstain_mismatch"] == m["confusion_matrix"]["tp"] + m["confusion_matrix"]["tn"]

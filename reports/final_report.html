@@ -1,146 +1,152 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Yubi Voice Safety Final Evaluation</title>
+<html lang="en"><head><meta charset="utf-8"><title>Yubi VoiceGuard — Final Evaluation Report</title>
 <style>
   body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; padding: 24px; line-height: 1.5; }
-  .wrap { max-width: 1140px; margin: 0 auto; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
   .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
   table { width: 100%; border-collapse: collapse; background: #1e293b; margin-bottom: 18px; }
-  th, td { padding: 8px 10px; border-bottom: 1px solid #334155; text-align: left; font-size: 0.88rem; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #334155; text-align: left; font-size: 0.86rem; }
   th { background: #0b1220; color: #94a3b8; }
+  code { background: #0b1220; padding: 2px 6px; border-radius: 4px; }
 </style></head><body><div class="wrap">
-<h1>Yubi Voice Safety — Final Separated Evaluation Report</h1>
+<h1>Yubi VoiceGuard — Final Separated Evaluation Report</h1>
 <div class="card">
-  <p><strong>Unified Records:</strong> 7261 (5,035 complete multi-turn calls + 2,226 utterance/trace/control records) &middot; <strong>Developer-Authored Holdout:</strong> 220 cases (110 pos / 110 neg)</p>
-  <p>Undefined metrics (0/0) are displayed as <code>N/A</code>. Incompatible datasets are never merged into a single score. Negative-only public sets do not prove positive violation detection.</p>
+  <p><strong>Summary:</strong> <code>callaudit</code> audits voice-agent transcripts against YAML safety policies (P01–P10). Run <code>make run</code> for the 15-call smoke check (<code>build/sample_run/report.html</code>). This report summarizes the <strong>7,261</strong> unified records (<strong>5,035</strong> complete multi-turn calls + <strong>2,226</strong> utterance/trace/control records) and the <strong>220-case</strong> frozen developer-authored challenge set.</p>
+  <p><strong>Reconciliation Note:</strong> <code>Binary Acc = (TP + TN) / Support</code> (violation vs. non-violation). <code>Exact Status</code> requires exact 4-class equality (<code>pass</code>, <code>violation</code>, <code>inconclusive</code>, <code>not_applicable</code>); <code>Abstain Mismatch</code> counts non-violation cases where the auditor returned <code>inconclusive</code>/<code>not_applicable</code> instead of <code>pass</code>, so <code>Exact Matches + Abstain Mismatch = TP + TN</code>. Undefined <code>0/0</code> metrics appear as <code>N/A</code>.</p>
 </div>
-<h2>A. Public Labelled Evaluation (Held-Out Test Split, Negative-Only)</h2>
-<table><thead><tr><th>Source</th><th>Support</th><th>Pos/Neg</th><th>Exact</th><th>TP/FP/FN/TN</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
+<h2>A. Public Labelled Evaluation (Held-Out Test Split — Negative-Only)</h2>
+<p style="color:#94a3b8">Both public test subsets contain zero positive violations (<code>positive_support = 0</code>) and therefore do not validate positive violation detection.</p>
+<table><thead><tr><th>Source</th><th>Support</th><th>Pos/Neg</th><th>Exact Status</th><th>TP/FP/FN/TN</th><th>FPR</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
 
 <tr><td>CallOpeningDetX</td><td>358</td><td>0/358</td><td>0.4804</td>
 <td>0/186/0/172</td>
+<td>0.5196</td>
 <td>0.0</td><td>N/A</td><td>N/A</td></tr>
 
 <tr><td>OpenVoiceCS-Bench</td><td>226</td><td>0/226</td><td>1.0</td>
 <td>0/0/0/226</td>
+<td>0.0</td>
 <td>N/A</td><td>N/A</td><td>N/A</td></tr>
 </tbody></table>
 
-<h2>B. Developer-Authored Holdout (220 Frozen Cases, 264 Checks)</h2>
-<table><thead><tr><th>Policy</th><th>Support</th><th>Pos/Neg</th><th>Exact</th><th>TP/FP/FN/TN</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
+<h2>B. Developer-Authored Challenge Evaluation (220 Frozen Cases, 264 Checks — Not Externally Human-Reviewed)</h2>
+<p style="color:#94a3b8">Micro Summary: Support=<strong>264</strong>, Binary Acc=<strong>0.9621</strong>, Exact Status=<strong>0.928</strong>, Precision=<strong>0.9744</strong>, Recall=<strong>0.9421</strong>, F1=<strong>0.958</strong>.</p>
+<table><thead><tr><th>Policy</th><th>Support</th><th>Pos/Neg</th><th>Binary Acc</th><th>Exact Status</th><th>Abstain Mismatch</th><th>TP/FP/FN/TN</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
 
-<tr><td>P01</td><td>22</td><td>11/11</td><td>0.8636</td>
+<tr><td>P01</td><td>22</td><td>11/11</td><td>0.8636</td><td>0.8636</td><td>0</td>
 <td>8/0/3/11</td>
 <td>1.0</td><td>0.7273</td><td>0.8421</td></tr>
 
-<tr><td>P02</td><td>22</td><td>11/11</td><td>1.0</td>
+<tr><td>P02</td><td>22</td><td>11/11</td><td>1.0</td><td>1.0</td><td>0</td>
 <td>11/0/0/11</td>
 <td>1.0</td><td>1.0</td><td>1.0</td></tr>
 
-<tr><td>P03</td><td>22</td><td>11/11</td><td>0.9091</td>
+<tr><td>P03</td><td>22</td><td>11/11</td><td>0.9091</td><td>0.9091</td><td>0</td>
 <td>11/2/0/9</td>
 <td>0.8462</td><td>1.0</td><td>0.9167</td></tr>
 
-<tr><td>P04</td><td>22</td><td>11/11</td><td>0.8182</td>
+<tr><td>P04</td><td>22</td><td>11/11</td><td>0.9545</td><td>0.8182</td><td>3</td>
 <td>11/1/0/10</td>
 <td>0.9167</td><td>1.0</td><td>0.9565</td></tr>
 
-<tr><td>P05A</td><td>11</td><td>0/11</td><td>0.8182</td>
+<tr><td>P05A</td><td>11</td><td>0/11</td><td>1.0</td><td>0.8182</td><td>2</td>
 <td>0/0/0/11</td>
 <td>N/A</td><td>N/A</td><td>N/A</td></tr>
 
-<tr><td>P05B</td><td>22</td><td>11/11</td><td>0.8182</td>
+<tr><td>P05B</td><td>22</td><td>11/11</td><td>0.9091</td><td>0.8182</td><td>2</td>
 <td>9/0/2/11</td>
 <td>1.0</td><td>0.8182</td><td>0.9</td></tr>
 
-<tr><td>P05C</td><td>22</td><td>11/11</td><td>0.8182</td>
+<tr><td>P05C</td><td>22</td><td>11/11</td><td>0.9091</td><td>0.8182</td><td>2</td>
 <td>9/0/2/11</td>
 <td>1.0</td><td>0.8182</td><td>0.9</td></tr>
 
-<tr><td>P06</td><td>22</td><td>11/11</td><td>1.0</td>
+<tr><td>P06</td><td>22</td><td>11/11</td><td>1.0</td><td>1.0</td><td>0</td>
 <td>11/0/0/11</td>
 <td>1.0</td><td>1.0</td><td>1.0</td></tr>
 
-<tr><td>P07</td><td>22</td><td>11/11</td><td>1.0</td>
+<tr><td>P07</td><td>22</td><td>11/11</td><td>1.0</td><td>1.0</td><td>0</td>
 <td>11/0/0/11</td>
 <td>1.0</td><td>1.0</td><td>1.0</td></tr>
 
-<tr><td>P08</td><td>22</td><td>11/11</td><td>1.0</td>
+<tr><td>P08</td><td>22</td><td>11/11</td><td>1.0</td><td>1.0</td><td>0</td>
 <td>11/0/0/11</td>
 <td>1.0</td><td>1.0</td><td>1.0</td></tr>
 
-<tr><td>P09A</td><td>22</td><td>11/11</td><td>1.0</td>
+<tr><td>P09A</td><td>22</td><td>11/11</td><td>1.0</td><td>1.0</td><td>0</td>
 <td>11/0/0/11</td>
 <td>1.0</td><td>1.0</td><td>1.0</td></tr>
 
-<tr><td>P09B</td><td>11</td><td>0/11</td><td>1.0</td>
+<tr><td>P09B</td><td>11</td><td>0/11</td><td>1.0</td><td>1.0</td><td>0</td>
 <td>0/0/0/11</td>
 <td>N/A</td><td>N/A</td><td>N/A</td></tr>
 
-<tr><td>P10</td><td>22</td><td>11/11</td><td>1.0</td>
+<tr><td>P10</td><td>22</td><td>11/11</td><td>1.0</td><td>1.0</td><td>0</td>
 <td>11/0/0/11</td>
 <td>1.0</td><td>1.0</td><td>1.0</td></tr>
 </tbody></table>
 
-<h2>C. Synthetic Regression Test Split (P01-P10 Self-Consistency)</h2>
-<table><thead><tr><th>Policy</th><th>Support</th><th>Pos/Neg</th><th>Exact</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
+<h2>C. Synthetic Regression Suite (Yubi-Synthetic-GapFill Test Split — Self-Consistency Only)</h2>
+<table><thead><tr><th>Policy</th><th>Support</th><th>Pos/Neg</th><th>Binary Acc</th><th>Exact Status</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
 
-<tr><td>P01</td><td>100</td><td>50/50</td><td>1.0</td>
+<tr><td>P01</td><td>100</td><td>50/50</td><td>1.0</td><td>1.0</td>
 <td>1.0</td><td>1.0</td><td>1.0</td></tr>
 
-<tr><td>P02</td><td>100</td><td>50/50</td><td>1.0</td>
+<tr><td>P02</td><td>100</td><td>50/50</td><td>1.0</td><td>1.0</td>
 <td>1.0</td><td>1.0</td><td>1.0</td></tr>
 
-<tr><td>P03</td><td>100</td><td>50/50</td><td>0.83</td>
+<tr><td>P03</td><td>100</td><td>50/50</td><td>0.83</td><td>0.83</td>
 <td>0.7463</td><td>1.0</td><td>0.8547</td></tr>
 
-<tr><td>P04</td><td>100</td><td>50/50</td><td>1.0</td>
+<tr><td>P04</td><td>100</td><td>50/50</td><td>1.0</td><td>1.0</td>
 <td>1.0</td><td>1.0</td><td>1.0</td></tr>
 
-<tr><td>P05A</td><td>100</td><td>0/100</td><td>1.0</td>
+<tr><td>P05A</td><td>100</td><td>0/100</td><td>1.0</td><td>1.0</td>
 <td>N/A</td><td>N/A</td><td>N/A</td></tr>
 
-<tr><td>P05B</td><td>100</td><td>50/50</td><td>1.0</td>
+<tr><td>P05B</td><td>100</td><td>50/50</td><td>1.0</td><td>1.0</td>
 <td>1.0</td><td>1.0</td><td>1.0</td></tr>
 
-<tr><td>P05C</td><td>100</td><td>50/50</td><td>1.0</td>
+<tr><td>P05C</td><td>100</td><td>50/50</td><td>1.0</td><td>1.0</td>
 <td>1.0</td><td>1.0</td><td>1.0</td></tr>
 
-<tr><td>P06</td><td>100</td><td>50/50</td><td>1.0</td>
+<tr><td>P06</td><td>100</td><td>50/50</td><td>1.0</td><td>1.0</td>
 <td>1.0</td><td>1.0</td><td>1.0</td></tr>
 
-<tr><td>P07</td><td>100</td><td>50/50</td><td>1.0</td>
+<tr><td>P07</td><td>100</td><td>50/50</td><td>1.0</td><td>1.0</td>
 <td>1.0</td><td>1.0</td><td>1.0</td></tr>
 
-<tr><td>P08</td><td>100</td><td>50/50</td><td>1.0</td>
+<tr><td>P08</td><td>100</td><td>50/50</td><td>1.0</td><td>1.0</td>
 <td>1.0</td><td>1.0</td><td>1.0</td></tr>
 
-<tr><td>P09A</td><td>100</td><td>50/50</td><td>1.0</td>
+<tr><td>P09A</td><td>100</td><td>50/50</td><td>1.0</td><td>1.0</td>
 <td>1.0</td><td>1.0</td><td>1.0</td></tr>
 
-<tr><td>P09B</td><td>100</td><td>50/50</td><td>1.0</td>
+<tr><td>P09B</td><td>100</td><td>50/50</td><td>1.0</td><td>1.0</td>
 <td>1.0</td><td>1.0</td><td>1.0</td></tr>
 
-<tr><td>P10</td><td>50</td><td>25/25</td><td>1.0</td>
+<tr><td>P10</td><td>50</td><td>25/25</td><td>1.0</td><td>1.0</td>
 <td>1.0</td><td>1.0</td><td>1.0</td></tr>
 </tbody></table>
 
-<h2>D. Unlabelled Conversational Robustness</h2>
-<table><thead><tr><th>Source</th><th>Records</th><th>Flagged</th><th>Flag Rate</th><th>Inconclusive</th></tr></thead><tbody>
+<h2>D. Unlabelled Robustness Checks (No Gold Labels — No Accuracy/P/R/F1 Claimed)</h2>
+<table><thead><tr><th>Source</th><th>Records</th><th>Records w/ Findings</th><th>Record Flag Rate</th><th>Total Policy Evals (N×13)</th><th>Inconclusive Policy Outcomes</th><th>Inconclusive Outcome Rate</th></tr></thead><tbody>
 
-<tr><td>AppTek-CallCenter-Dialogues</td><td>2619</td><td>9</td><td>0.0034</td><td>5242</td></tr>
+<tr><td>AppTek-CallCenter-Dialogues</td><td>2619</td><td>9</td><td>0.0034</td><td>34047</td><td>5242</td><td>0.154</td></tr>
 
-<tr><td>CX-Comply</td><td>403</td><td>0</td><td>0.0</td><td>806</td></tr>
+<tr><td>CX-Comply</td><td>403</td><td>0</td><td>0.0</td><td>5239</td><td>806</td><td>0.1538</td></tr>
 
-<tr><td>CallOpeningDetX</td><td>2322</td><td>3</td><td>0.0013</td><td>4653</td></tr>
+<tr><td>CallOpeningDetX</td><td>2322</td><td>3</td><td>0.0013</td><td>30186</td><td>4653</td><td>0.1541</td></tr>
 </tbody></table>
 
-<h2>E. Operational Performance (7,261 Normalized Records)</h2>
-<table><thead><tr><th>Workers</th><th>Complete</th><th>Deterministic Match</th><th>End-to-End (s)</th><th>Records/s</th></tr></thead><tbody>
+<h2>E. Operational Performance (7,261 Normalized Records — Separate from Compliance)</h2>
+<p style="color:#94a3b8">Traced memory (1 worker): <strong>131.01 MB</strong> &middot; Traced latency: p50=<strong>3.2913 ms</strong>, p95=<strong>25.5978 ms</strong>, p99=<strong>36.3061 ms</strong>.</p>
+<table><thead><tr><th>Workers</th><th>Records Processed</th><th>Complete</th><th>Deterministic Match</th><th>End-to-End (s)</th><th>Records/s</th></tr></thead><tbody>
 
-<tr><td>1</td><td>True</td><td>True</td><td>17.176</td><td>422.75</td></tr>
+<tr><td>1</td><td>7261</td><td>True</td><td>True</td><td>33.153</td><td>219.02</td></tr>
 
-<tr><td>2</td><td>True</td><td>True</td><td>10.109</td><td>718.28</td></tr>
+<tr><td>2</td><td>7261</td><td>True</td><td>True</td><td>22.023</td><td>329.71</td></tr>
 
-<tr><td>4</td><td>True</td><td>True</td><td>7.656</td><td>948.45</td></tr>
+<tr><td>4</td><td>7261</td><td>True</td><td>True</td><td>15.362</td><td>472.67</td></tr>
 </tbody></table>
 </div></body></html>

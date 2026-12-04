@@ -75,9 +75,16 @@ def run_final_evaluation(out_dir: Path = Path("reports/final_evaluation")) -> di
         if rec.gold_label_status == "unlabelled":
             us = unlabelled_stats.setdefault(
                 rec.dataset_name,
-                {"count": 0, "calls_with_findings": 0, "inconclusive_outcomes": 0, "finding_policies": Counter()},
+                {
+                    "count": 0,
+                    "policy_evaluations": 0,
+                    "calls_with_findings": 0,
+                    "inconclusive_outcomes": 0,
+                    "finding_policies": Counter(),
+                },
             )
             us["count"] += 1
+            us["policy_evaluations"] += len(res.policy_outcomes)
             if res.findings:
                 us["calls_with_findings"] += 1
                 for f_obj in res.findings:
@@ -121,10 +128,12 @@ def run_final_evaluation(out_dir: Path = Path("reports/final_evaluation")) -> di
 
     unlabelled_fmt = {
         ds: {
-            "count": st["count"],
-            "calls_with_findings": st["calls_with_findings"],
-            "flag_rate": round(st["calls_with_findings"] / max(st["count"], 1), 4),
-            "inconclusive_outcomes": st["inconclusive_outcomes"],
+            "records_count": st["count"],
+            "total_policy_evaluations": st["policy_evaluations"],
+            "records_with_findings": st["calls_with_findings"],
+            "record_flag_rate": round(st["calls_with_findings"] / max(st["count"], 1), 4),
+            "inconclusive_policy_outcomes": st["inconclusive_outcomes"],
+            "inconclusive_outcome_rate": round(st["inconclusive_outcomes"] / max(st["policy_evaluations"], 1), 4),
             "top_flagged_policies": dict(st["finding_policies"].most_common(5)),
         }
         for ds, st in sorted(unlabelled_stats.items())
@@ -263,53 +272,58 @@ def run_final_evaluation(out_dir: Path = Path("reports/final_evaluation")) -> di
 
 
 _FINAL_HTML = """<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Yubi Voice Safety Final Evaluation</title>
+<html lang="en"><head><meta charset="utf-8"><title>Yubi VoiceGuard — Final Evaluation Report</title>
 <style>
   body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; padding: 24px; line-height: 1.5; }
-  .wrap { max-width: 1140px; margin: 0 auto; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
   .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
   table { width: 100%; border-collapse: collapse; background: #1e293b; margin-bottom: 18px; }
-  th, td { padding: 8px 10px; border-bottom: 1px solid #334155; text-align: left; font-size: 0.88rem; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #334155; text-align: left; font-size: 0.86rem; }
   th { background: #0b1220; color: #94a3b8; }
+  code { background: #0b1220; padding: 2px 6px; border-radius: 4px; }
 </style></head><body><div class="wrap">
-<h1>Yubi Voice Safety — Final Separated Evaluation Report</h1>
+<h1>Yubi VoiceGuard — Final Separated Evaluation Report</h1>
 <div class="card">
-  <p><strong>Unified Records:</strong> {{ ds.unified_records }} (5,035 complete multi-turn calls + 2,226 utterance/trace/control records) &middot; <strong>Developer-Authored Holdout:</strong> 220 cases (110 pos / 110 neg)</p>
-  <p>Undefined metrics (0/0) are displayed as <code>N/A</code>. Incompatible datasets are never merged into a single score. Negative-only public sets do not prove positive violation detection.</p>
+  <p><strong>Summary:</strong> <code>callaudit</code> audits voice-agent transcripts against YAML safety policies (P01–P10). Run <code>make run</code> for the 15-call smoke check (<code>build/sample_run/report.html</code>). This report summarizes the <strong>7,261</strong> unified records (<strong>5,035</strong> complete multi-turn calls + <strong>2,226</strong> utterance/trace/control records) and the <strong>220-case</strong> frozen developer-authored challenge set.</p>
+  <p><strong>Reconciliation Note:</strong> <code>Binary Acc = (TP + TN) / Support</code> (violation vs. non-violation). <code>Exact Status</code> requires exact 4-class equality (<code>pass</code>, <code>violation</code>, <code>inconclusive</code>, <code>not_applicable</code>); <code>Abstain Mismatch</code> counts non-violation cases where the auditor returned <code>inconclusive</code>/<code>not_applicable</code> instead of <code>pass</code>, so <code>Exact Matches + Abstain Mismatch = TP + TN</code>. Undefined <code>0/0</code> metrics appear as <code>N/A</code>.</p>
 </div>
-<h2>A. Public Labelled Evaluation (Held-Out Test Split, Negative-Only)</h2>
-<table><thead><tr><th>Source</th><th>Support</th><th>Pos/Neg</th><th>Exact</th><th>TP/FP/FN/TN</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
+<h2>A. Public Labelled Evaluation (Held-Out Test Split — Negative-Only)</h2>
+<p style="color:#94a3b8">Both public test subsets contain zero positive violations (<code>positive_support = 0</code>) and therefore do not validate positive violation detection.</p>
+<table><thead><tr><th>Source</th><th>Support</th><th>Pos/Neg</th><th>Exact Status</th><th>TP/FP/FN/TN</th><th>FPR</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
 {% for s, m in pub.by_source.items() %}
 <tr><td>{{ s }}</td><td>{{ m.support }}</td><td>{{ m.positive_support }}/{{ m.negative_support }}</td><td>{{ m.exact_rate }}</td>
 <td>{{ m.confusion_matrix.tp }}/{{ m.confusion_matrix.fp }}/{{ m.confusion_matrix.fn }}/{{ m.confusion_matrix.tn }}</td>
+<td>{{ m.false_positive_rate if m.false_positive_rate is not none else "N/A" }}</td>
 <td>{{ m.precision if m.precision is not none else "N/A" }}</td><td>{{ m.recall if m.recall is not none else "N/A" }}</td><td>{{ m.f1 if m.f1 is not none else "N/A" }}</td></tr>
 {% endfor %}</tbody></table>
 
-<h2>B. Developer-Authored Holdout (220 Frozen Cases, 264 Checks)</h2>
-<table><thead><tr><th>Policy</th><th>Support</th><th>Pos/Neg</th><th>Exact</th><th>TP/FP/FN/TN</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
+<h2>B. Developer-Authored Challenge Evaluation (220 Frozen Cases, 264 Checks — Not Externally Human-Reviewed)</h2>
+<p style="color:#94a3b8">Micro Summary: Support=<strong>{{ indep.summary.micro.support }}</strong>, Binary Acc=<strong>{{ indep.summary.micro.binary_accuracy }}</strong>, Exact Status=<strong>{{ indep.summary.micro.exact_rate }}</strong>, Precision=<strong>{{ indep.summary.micro.precision }}</strong>, Recall=<strong>{{ indep.summary.micro.recall }}</strong>, F1=<strong>{{ indep.summary.micro.f1 }}</strong>.</p>
+<table><thead><tr><th>Policy</th><th>Support</th><th>Pos/Neg</th><th>Binary Acc</th><th>Exact Status</th><th>Abstain Mismatch</th><th>TP/FP/FN/TN</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
 {% for p, m in indep.per_policy.items() %}
-<tr><td>{{ p }}</td><td>{{ m.support }}</td><td>{{ m.positive_support }}/{{ m.negative_support }}</td><td>{{ m.exact_rate }}</td>
+<tr><td>{{ p }}</td><td>{{ m.support }}</td><td>{{ m.positive_support }}/{{ m.negative_support }}</td><td>{{ m.binary_accuracy }}</td><td>{{ m.exact_rate }}</td><td>{{ m.abstain_mismatch }}</td>
 <td>{{ m.confusion_matrix.tp }}/{{ m.confusion_matrix.fp }}/{{ m.confusion_matrix.fn }}/{{ m.confusion_matrix.tn }}</td>
 <td>{{ m.precision if m.precision is not none else "N/A" }}</td><td>{{ m.recall if m.recall is not none else "N/A" }}</td><td>{{ m.f1 if m.f1 is not none else "N/A" }}</td></tr>
 {% endfor %}</tbody></table>
 
-<h2>C. Synthetic Regression Test Split (P01-P10 Self-Consistency)</h2>
-<table><thead><tr><th>Policy</th><th>Support</th><th>Pos/Neg</th><th>Exact</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
+<h2>C. Synthetic Regression Suite (Yubi-Synthetic-GapFill Test Split — Self-Consistency Only)</h2>
+<table><thead><tr><th>Policy</th><th>Support</th><th>Pos/Neg</th><th>Binary Acc</th><th>Exact Status</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
 {% for p, m in syn.per_policy.items() %}
-<tr><td>{{ p }}</td><td>{{ m.support }}</td><td>{{ m.positive_support }}/{{ m.negative_support }}</td><td>{{ m.exact_rate }}</td>
+<tr><td>{{ p }}</td><td>{{ m.support }}</td><td>{{ m.positive_support }}/{{ m.negative_support }}</td><td>{{ m.binary_accuracy }}</td><td>{{ m.exact_rate }}</td>
 <td>{{ m.precision if m.precision is not none else "N/A" }}</td><td>{{ m.recall if m.recall is not none else "N/A" }}</td><td>{{ m.f1 if m.f1 is not none else "N/A" }}</td></tr>
 {% endfor %}</tbody></table>
 
-<h2>D. Unlabelled Conversational Robustness</h2>
-<table><thead><tr><th>Source</th><th>Records</th><th>Flagged</th><th>Flag Rate</th><th>Inconclusive</th></tr></thead><tbody>
+<h2>D. Unlabelled Robustness Checks (No Gold Labels — No Accuracy/P/R/F1 Claimed)</h2>
+<table><thead><tr><th>Source</th><th>Records</th><th>Records w/ Findings</th><th>Record Flag Rate</th><th>Total Policy Evals (N×13)</th><th>Inconclusive Policy Outcomes</th><th>Inconclusive Outcome Rate</th></tr></thead><tbody>
 {% for s, u in unlab.items() %}
-<tr><td>{{ s }}</td><td>{{ u.count }}</td><td>{{ u.calls_with_findings }}</td><td>{{ u.flag_rate }}</td><td>{{ u.inconclusive_outcomes }}</td></tr>
+<tr><td>{{ s }}</td><td>{{ u.records_count }}</td><td>{{ u.records_with_findings }}</td><td>{{ u.record_flag_rate }}</td><td>{{ u.total_policy_evaluations }}</td><td>{{ u.inconclusive_policy_outcomes }}</td><td>{{ u.inconclusive_outcome_rate }}</td></tr>
 {% endfor %}</tbody></table>
 
-<h2>E. Operational Performance (7,261 Normalized Records)</h2>
-<table><thead><tr><th>Workers</th><th>Complete</th><th>Deterministic Match</th><th>End-to-End (s)</th><th>Records/s</th></tr></thead><tbody>
+<h2>E. Operational Performance (7,261 Normalized Records — Separate from Compliance)</h2>
+<p style="color:#94a3b8">Traced memory (1 worker): <strong>{{ bench.peak_traced_memory_mb }} MB</strong> &middot; Traced latency: p50=<strong>{{ bench.traced_latency_ms.p50 }} ms</strong>, p95=<strong>{{ bench.traced_latency_ms.p95 }} ms</strong>, p99=<strong>{{ bench.traced_latency_ms.p99 }} ms</strong>.</p>
+<table><thead><tr><th>Workers</th><th>Records Processed</th><th>Complete</th><th>Deterministic Match</th><th>End-to-End (s)</th><th>Records/s</th></tr></thead><tbody>
 {% for w in bench.worker_runs %}
-<tr><td>{{ w.workers }}</td><td>{{ w.complete }}</td><td>{{ w.deterministic_match_w1 }}</td><td>{{ w.end_to_end_s }}</td><td>{{ w.calls_per_sec }}</td></tr>
+<tr><td>{{ w.workers }}</td><td>{{ w.output_records }}</td><td>{{ w.complete }}</td><td>{{ w.deterministic_match_w1 }}</td><td>{{ w.end_to_end_s }}</td><td>{{ w.calls_per_sec }}</td></tr>
 {% endfor %}</tbody></table>
 </div></body></html>"""
 

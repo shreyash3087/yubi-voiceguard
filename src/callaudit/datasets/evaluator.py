@@ -16,8 +16,16 @@ from callaudit.loader import LoadedRecord
 from callaudit.runner import AuditPipeline, audit_call
 
 
-def score_confusion(tp: int, fp: int, fn: int, tn: int, exact: int, support: int) -> dict[str, Any]:
-    """Compute precision/recall/F1 without coercing undefined 0/0 divisions to 1.0."""
+def score_confusion(
+    tp: int,
+    fp: int,
+    fn: int,
+    tn: int,
+    exact: int,
+    support: int,
+    abstain_mismatch: int = 0,
+) -> dict[str, Any]:
+    """Compute binary violation metrics and exact 4-class status rate with full reconciliation."""
     prec: float | None = round(tp / (tp + fp), 4) if (tp + fp) > 0 else None
     rec: float | None = round(tp / (tp + fn), 4) if (tp + fn) > 0 else None
     f1: float | None
@@ -30,13 +38,18 @@ def score_confusion(tp: int, fp: int, fn: int, tn: int, exact: int, support: int
 
     pos_support = tp + fn
     neg_support = fp + tn
+    fpr: float | None = round(fp / neg_support, 4) if neg_support > 0 else None
+    binary_acc: float | None = round((tp + tn) / support, 4) if support > 0 else None
     return {
         "support": support,
         "positive_support": pos_support,
         "negative_support": neg_support,
         "exact_matches": exact,
         "exact_rate": round(exact / support, 4) if support > 0 else None,
+        "binary_accuracy": binary_acc,
+        "abstain_mismatch": abstain_mismatch,
         "confusion_matrix": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
+        "false_positive_rate": fpr,
         "precision": prec,
         "recall": rec,
         "f1": f1,
@@ -52,8 +65,9 @@ def compute_macro_micro(per_policy: dict[str, dict[str, Any]]) -> dict[str, Any]
     tot_tn = sum(m["confusion_matrix"]["tn"] for m in per_policy.values())
     tot_ex = sum(m["exact_matches"] for m in per_policy.values())
     tot_sup = sum(m["support"] for m in per_policy.values())
+    tot_abs = sum(m.get("abstain_mismatch", 0) for m in per_policy.values())
 
-    micro = score_confusion(tot_tp, tot_fp, tot_fn, tot_tn, tot_ex, tot_sup)
+    micro = score_confusion(tot_tp, tot_fp, tot_fn, tot_tn, tot_ex, tot_sup, tot_abs)
     defined_p = [m["precision"] for m in per_policy.values() if m["precision"] is not None]
     defined_r = [m["recall"] for m in per_policy.values() if m["recall"] is not None]
     defined_f1 = [m["f1"] for m in per_policy.values() if m["f1"] is not None]
@@ -83,7 +97,8 @@ def evaluate_predictions(
     for pid, ds, dcls, expected, pred in pairs:
         for container, key in ((per_policy, pid), (by_source, ds), (by_class, dcls)):
             b = container.setdefault(
-                key, {"support": 0, "exact": 0, "tp": 0, "fp": 0, "fn": 0, "tn": 0}
+                key,
+                {"support": 0, "exact": 0, "tp": 0, "fp": 0, "fn": 0, "tn": 0, "abstain_mismatch": 0},
             )
             b["support"] += 1
             if pred == expected:
@@ -96,6 +111,8 @@ def evaluate_predictions(
                 b["fn"] += 1
             else:
                 b["tn"] += 1
+                if pred != expected:
+                    b["abstain_mismatch"] += 1
 
     scored_policies = {k: score_confusion(**per_policy[k]) for k in sorted(per_policy)}
     return {

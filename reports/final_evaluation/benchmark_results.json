@@ -1,12 +1,12 @@
 {
   "total_records": 7261,
-  "traced_parse_s": 1.893,
-  "traced_processing_only_s": 45.323,
+  "traced_parse_s": 1.975,
+  "traced_processing_only_s": 52.588,
   "peak_traced_memory_mb": 131.01,
   "traced_latency_ms": {
-    "p50": 3.0269,
-    "p95": 24.2582,
-    "p99": 36.4999
+    "p50": 3.2913,
+    "p95": 25.5978,
+    "p99": 36.3061
   },
   "worker_runs": [
     {
@@ -14,24 +14,24 @@
       "output_records": 7261,
       "complete": true,
       "deterministic_match_w1": true,
-      "end_to_end_s": 17.176,
-      "calls_per_sec": 422.75
+      "end_to_end_s": 33.153,
+      "calls_per_sec": 219.02
     },
     {
       "workers": 2,
       "output_records": 7261,
       "complete": true,
       "deterministic_match_w1": true,
-      "end_to_end_s": 10.109,
-      "calls_per_sec": 718.28
+      "end_to_end_s": 22.023,
+      "calls_per_sec": 329.71
     },
     {
       "workers": 4,
       "output_records": 7261,
       "complete": true,
       "deterministic_match_w1": true,
-      "end_to_end_s": 7.656,
-      "calls_per_sec": 948.45
+      "end_to_end_s": 15.362,
+      "calls_per_sec": 472.67
     }
   ]
 }
