@@ -2,7 +2,7 @@
 **Candidate Name:** Shreyash Srivastava  
 **Institution & Roll Identifier:** VIT Bhopal | 23BCE10931  
 **GitHub Repository Link:** https://github.com/shreyash3087/yubi-voiceguard  
-**Target Commit Hash:** `57eac15e09ee05e0dba1632925ab8d670abe6c5a`
+**Target Commit Hash:** `0c0ba0b00a76cad720d09f4a839062fbe0f09088`
 
 ## 1. Problem Definition
 Autonomous voice agents handling 100,000 calls/day (~1.16 calls/s average, with higher bursts) require continuous, auditable verification against safety and compliance policies. We built `callaudit`, a deterministic offline transcript auditor (not a voice-agent runtime) that evaluates text transcripts, call metadata, and trusted system/tool events, producing one explainable, privacy-redacted `AuditResult` per input record.
