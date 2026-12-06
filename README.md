@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/yubi-logo.png" alt="Yubi" width="180">
+  <img src="assets/yubi-logo.png" alt="Yubi" width="480">
 </p>
 
 # Yubi VoiceGuard

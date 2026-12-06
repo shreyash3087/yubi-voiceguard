@@ -76,4 +76,5 @@ def test_binary_vs_exact_reconciliation_with_abstention() -> None:
     assert m["exact_matches"] == 2
     assert m["abstain_mismatch"] == 1
     assert m["exact_rate"] == round(2 / 3, 4)
-    assert m["exact_matches"] + m["abstain_mismatch"] == m["confusion_matrix"]["tp"] + m["confusion_matrix"]["tn"]
+    cm = m["confusion_matrix"]
+    assert m["exact_matches"] + m["abstain_mismatch"] == cm["tp"] + cm["tn"]
